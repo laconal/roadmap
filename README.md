@@ -50,7 +50,10 @@ Django и Node.js — по необходимости: если они встр�
 | [networking/network-internals.md](networking/network-internals.md) | Книга: сеть изнутри — физический уровень (медь, оптика, радио), Ethernet и ARP, IP, ICMP и NAT, TCP и UDP изнутри, DHCP, NTP, SSH, FTP, SMTP, TLS и DNS изнутри, путь пакета через ядро, netfilter, iptables, nftables, ufw, Docker и межсетевой экран, разбор инцидента |
 | [networking/infrastructure.md](networking/infrastructure.md) | Сети за пределами одного хоста: VLAN, маршрутизация (OSPF, BGP), VPN (WireGuard, IPsec), overlay (VXLAN), anycast, IPv6 подробнее |
 | [networking/client-server-communication.md](networking/client-server-communication.md) | Книга: как программы обмениваются данными — HTTP/1.1, 2 и 3, CORS, cURL от и до, форматы данных, REST, RPC (JSON-RPC, gRPC), SOAP, GraphQL, polling, SSE, WebSocket, WebRTC, push, брокеры и MQTT, выбор подхода |
-| [networking/reverse-proxy.md](networking/reverse-proxy.md) | Reverse proxy: архитектура и конфигурация Nginx (location, proxy_pass, буферизация, кэш, rate limit, коды 502/504/499), Traefik, Caddy, сравнение и выбор |
+| [networking/reverse-proxy.md](networking/reverse-proxy.md) | Reverse proxy: что это и зачем, задачи любого прокси (буферизация, реальный IP, коды 502/504/499, цепочка таймаутов), сравнение и выбор |
+| [networking/nginx.md](networking/nginx.md) | Nginx вглубь: архитектура, location и proxy_pass, балансировка, буферизация, кэш, rate limit, X-Accel-Redirect, логи, подводные камни |
+| [networking/traefik.md](networking/traefik.md) | Traefik: автообнаружение в Docker/Kubernetes, entrypoints/routers/middlewares, авто-HTTPS, подводные камни (docker.sock, метки, ACME) |
+| [networking/caddy.md](networking/caddy.md) | Caddy: автоматический HTTPS, Caddyfile, on-demand TLS для доменов клиентов, admin API, подводные камни (хранение сертификатов, плагины) |
 
 ## DevOps
 

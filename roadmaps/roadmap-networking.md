@@ -34,7 +34,7 @@
 
 ### 5. Reverse proxy
 
-- **Читать:** [[networking/reverse-proxy|reverse-proxy]]: сначала Nginx, затем Traefik и Caddy для сравнения.
+- **Читать:** [[networking/reverse-proxy|reverse-proxy]] (общие понятия и выбор), затем вглубь: [[networking/nginx|nginx]] обязательно, [[networking/traefik|traefik]] и [[networking/caddy|caddy]] для сравнения.
 - **Сделать:** поставить Nginx перед своим сервисом, настроить TLS, получить по очереди 502, 504 и 499.
 - **Результат:** по коду ответа и логам прокси сразу знаете, на чьей стороне проблема.
 
