@@ -44,18 +44,38 @@ English version: [en/README.md](en/README.md)
 | [devops/01_JENKINS_SETUP.md](devops/01_JENKINS_SETUP.md) | Пошаговая настройка Jenkins на Debian 13: установка, файрвол, приватный репозиторий GitHub, первый пайплайн, запуск по webhook, ошибки по ходу |
 | [devops/02_JENKINS_GUIDE.md](devops/02_JENKINS_GUIDE.md) | Справочник по Jenkins: архитектура, пайплайны, триггеры, секреты, плагины, права доступа, HTTPS и SSH-туннель, агенты, бэкап и обслуживание |
 
+## Базы данных
+
+| Файл | О чём |
+| --- | --- |
+| [databases/database.md](databases/database.md) | PostgreSQL (SQL, индексы, EXPLAIN, транзакции, MVCC, блокировки, миграции), SQLAlchemy, Redis, NoSQL, репликация, пулы соединений |
+| [databases/dba.md](databases/dba.md) | PostgreSQL изнутри: конфигурация, WAL, VACUUM и wraparound, блокировки, pg_stat_statements, мониторинг, репликация и Patroni, пулинг, безопасные миграции, бэкапы/PITR, обновления; MySQL и OLAP |
+
+## Безопасность
+
+| Файл | О чём |
+| --- | --- |
+| [security/security.md](security/security.md) | OWASP, инъекции, XSS, CSRF, SSRF, контроль доступа, RBAC в БД, секреты, заголовки, зависимости |
+| [security/cybersecurity.md](security/cybersecurity.md) | Криптография для инженера, моделирование угроз (STRIDE), программа AppSec, атаки на API/JWT/OAuth, race conditions, smuggling, облако и Kubernetes, IAM и MFA, SIEM и реагирование, supply chain, GRC |
+
+## Архитектура
+
+| Файл | О чём |
+| --- | --- |
+| [architecture/architecture.md](architecture/architecture.md) | SOLID, Clean/Hexagonal, DDD, паттерны, монолит vs микросервисы, CQRS, multi-tenancy, кэширование |
+| [architecture/distributed-systems.md](architecture/distributed-systems.md) | Брокеры, гарантии доставки, retry, DLQ, Saga, Outbox, Circuit Breaker, Celery/Kafka/RabbitMQ |
+| [architecture/system-design.md](architecture/system-design.md) | План ответа на system design интервью, оценка масштаба, масштабирование и шардирование, разборы: сокращатель ссылок, rate limiter, лента, чат |
+| [architecture/system-architecture.md](architecture/system-architecture.md) | Атрибуты качества и компромиссы, C4/arc42/ADR, стили и границы систем, context mapping, Team Topologies, интеграция данных, надёжность, теория очередей (закон Литтла), эволюционная архитектура, build vs buy |
+| [architecture/seaweedfs.md](architecture/seaweedfs.md) | Разбор реального распределённого хранилища: volume, master, filer, S3, репликация и erasure coding, подводные камни |
+
 ## Backend: основные разделы
 
 | Файл                                             | О чём                                                                                                                                                                                                                             |
 | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [python.md](python.md)                           | Python Core, ООП, MRO, дескрипторы, метаклассы, декораторы, typing, asyncio, GIL, память, runtime, зависимости                                                                                                                    |
 | [fastapi.md](fastapi.md)                         | DI, middleware, ASGI, request lifecycle, Pydantic v2, auth, async-обработчики, OpenAPI, слои приложения                                                                                                                           |
-| [database.md](database.md)                       | PostgreSQL (SQL, индексы, EXPLAIN, транзакции, MVCC, блокировки, миграции), SQLAlchemy, Redis, NoSQL, репликация, пулы соединений                                                                                                 |
-| [architecture.md](architecture.md)               | SOLID, Clean/Hexagonal, DDD, паттерны, монолит vs микросервисы, CQRS, multi-tenancy, кэширование                                                                                                                                  |
 | [api.md](api.md)                                 | REST, HTTP, пагинация, версионирование, rate limiting, вебхуки, idempotency, OAuth2/OIDC, gRPC, GraphQL                                                                                                                           |
-| [distributed-systems.md](distributed-systems.md) | Брокеры, гарантии доставки, retry, DLQ, Saga, Outbox, Circuit Breaker, Celery/Kafka/RabbitMQ                                                                                                                                      |
 | [testing.md](testing.md)                         | Unit/Integration/E2E, моки и fake'и, pytest, Testcontainers, property-based, contract, нагрузочные тесты                                                                                                                          |
-| [security.md](security.md)                       | OWASP, инъекции, XSS, CSRF, SSRF, контроль доступа, RBAC в БД, секреты, заголовки, зависимости                                                                                                                                    |
 | [soft-skills.md](soft-skills.md)                 | Декомпозиция, оценка, решения, техдолг, root cause, design docs/ADR, инциденты, legacy                                                                                                                                            |
 | [process.md](process.md)                         | Agile и Lean, Scrum (роли, события, артефакты, Definition of Done), Kanban и WIP-лимиты, XP, оценка задач (story points, planning poker, прогнозирование), user stories и разбиение задач, метрики, масштабирование, антипаттерны |
 | [practice.md](practice.md)                       | Практические задачи, сквозной пример "система подписок", уровень компонента и уровень системы                                                                                                                                           |
@@ -65,7 +85,6 @@ English version: [en/README.md](en/README.md)
 | Файл                                                             | О чём                                                                                                                                                                                                                                                                    |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [algorithms.md](algorithms.md)                                   | Big-O, структуры данных Python, паттерны задач (хэши, два указателя, окно, бинпоиск, графы, DP), LRU, rate limiter, как решать на интервью                                                                                                                               |
-| [system-design.md](system-design.md)                             | План ответа на system design интервью, оценка масштаба, масштабирование и шардирование, разборы: сокращатель ссылок, rate limiter, лента, чат                                                                                                                            |
 
 ## Математика
 
@@ -91,15 +110,11 @@ English version: [en/README.md](en/README.md)
 | [django.md](django.md) | Django ORM, DRF, Channels, фоновые задачи, транзакции, оптимизация QuerySet                               |
 | [nodejs.md](nodejs.md) | Устройство Node.js: V8, libuv, фазы event loop, микрозадачи, потоки, streams, модули, сравнение с asyncio |
 
-## Смежные направления
+## Go
 
-Подробные материалы по направлениям за рамками backend-разработки. Каждый файл начинается со сравнения двух уровней и заканчивается вопросами с собеседований, практическими заданиями и порядком изучения. Они опираются на основные разделы выше и ссылаются на них, а не повторяют.
-
-| Файл                                                           | О чём                                                                                                                                                                                                          |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [tracks/system-architecture.md](tracks/system-architecture.md) | Атрибуты качества и компромиссы, C4/arc42/ADR, стили и границы систем, context mapping, Team Topologies, интеграция данных, надёжность, теория очередей (закон Литтла), эволюционная архитектура, build vs buy |
-| [tracks/dba.md](tracks/dba.md)                                 | PostgreSQL изнутри: конфигурация, WAL, VACUUM и wraparound, блокировки, pg_stat_statements, мониторинг, репликация и Patroni, пулинг, безопасные миграции, бэкапы/PITR, обновления; MySQL и OLAP               |
-| [tracks/cybersecurity.md](tracks/cybersecurity.md)             | Криптография для инженера, моделирование угроз (STRIDE), программа AppSec, атаки на API/JWT/OAuth, race conditions, smuggling, облако и Kubernetes, IAM и MFA, SIEM и реагирование, supply chain, GRC          |
+| Файл | О чём |
+| --- | --- |
+| [golang/README.md](golang/README.md) | Туториал из 11 глав для тех, кто уже пишет на Python: синтаксис, интерфейсы, ошибки, конкурентность, устройство рантайма, инструменты, ловушки |
 
 ## Порядок изучения backend-разделов
 

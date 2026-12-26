@@ -141,7 +141,7 @@ console.log("2: sync");
 - Тяжёлые вычисления в обработчике запроса.
 - `JSON.parse`/`JSON.stringify` огромных payload'ов (полностью синхронные операции).
 - Синхронные API: `fs.readFileSync`, `crypto.pbkdf2Sync`.
-- **ReDoS (Regular expression Denial of Service)** — регулярное выражение с катастрофическим backtracking'ом на специально подобранной строке может занимать секунды/минуты CPU (см. [[security]]).
+- **ReDoS (Regular expression Denial of Service)** — регулярное выражение с катастрофическим backtracking'ом на специально подобранной строке может занимать секунды/минуты CPU (см. [[security/security|security]]).
 
 Мониторинг: метрика **event loop lag/delay** (насколько callback'и опаздывают относительно запланированного времени) — ключевая метрика здоровья Node-сервиса:
 
@@ -216,7 +216,7 @@ const config = await loadConfig();  // top-level await — разрешён то
 - **Разрешение модулей**: `require("x")` ищет `node_modules/x` в текущей директории, затем в родительской и так далее вверх по дереву.
 - **Альтернативы npm**: `pnpm` (общий content-addressable store — хранилище, где файлы адресуются по хэшу содержимого — с жёсткими ссылками, похоже на подход uv; строгий `node_modules`, не дающий импортировать незаявленные зависимости), `yarn`.
 
-**Supply chain risk (риск цепочки поставок)**: npm-пакеты могут выполнять произвольный код при установке через `postinstall`-скрипты, а дерево зависимостей типичного проекта — сотни/тысячи пакетов. Меры: lock-файл, `npm audit`, ограничение install-скриптов (`--ignore-scripts`), Dependabot/Renovate (см. [[security]]).
+**Supply chain risk (риск цепочки поставок)**: npm-пакеты могут выполнять произвольный код при установке через `postinstall`-скрипты, а дерево зависимостей типичного проекта — сотни/тысячи пакетов. Меры: lock-файл, `npm audit`, ограничение install-скриптов (`--ignore-scripts`), Dependabot/Renovate (см. [[security/security|security]]).
 
 ## Buffers и Streams
 
@@ -283,7 +283,7 @@ const res = await fetch(url, { signal: controller.signal });
 - Синхронная ошибка → `try/catch`. Отклонённый промис → `try/catch` вокруг `await` или `.catch()`.
 - **`unhandledRejection`** — промис отклонён, но никто не обработал ошибку. С Node 15+ это по умолчанию **завершает процесс** (раньше было только предупреждение) — частая причина неожиданных падений сервиса.
 - **`uncaughtException`** — необработанное синхронное исключение. Правильная реакция в обработчике — залогировать и **завершить процесс** (`process.exit(1)`), позволив менеджеру процессов (systemd, Kubernetes — см. [[devops/devops|devops]]) перезапустить его: после необработанного исключения состояние процесса может быть повреждено (незакрытые ресурсы, частично изменённые данные), продолжать работу небезопасно.
-- **EventEmitter** — базовый паттерн событий в Node (аналог Observer, см. [[architecture]]). Событие `'error'` без подписчика **бросает исключение** и роняет процесс — у потоков, сокетов, серверов обработчик `'error'` обязателен.
+- **EventEmitter** — базовый паттерн событий в Node (аналог Observer, см. [[architecture/architecture|architecture]]). Событие `'error'` без подписчика **бросает исключение** и роняет процесс — у потоков, сокетов, серверов обработчик `'error'` обязателен.
 
 ```javascript
 process.on("unhandledRejection", (reason) => {
@@ -346,7 +346,7 @@ app.get("/users/:id", async (req, res) => {
 
 ## Когда Node.js, а когда Python
 
-- **Node.js**: I/O-нагруженные сервисы с большим количеством одновременных соединений (WebSockets, real-time, API-шлюзы, BFF — Backend For Frontend, см. [[architecture]]), команды, где frontend и backend пишутся на одном языке (общие типы и код валидации), SSR (server-side rendering) фронтенд-фреймворков.
+- **Node.js**: I/O-нагруженные сервисы с большим количеством одновременных соединений (WebSockets, real-time, API-шлюзы, BFF — Backend For Frontend, см. [[architecture/architecture|architecture]]), команды, где frontend и backend пишутся на одном языке (общие типы и код валидации), SSR (server-side rendering) фронтенд-фреймворков.
 - **Python**: сервисы, тесно связанные с данными, ML, аналитикой (огромная экосистема numpy/pandas/ML-библиотек), сложная бизнес-логика, где ценится выразительность языка и зрелые ORM/инструменты (Django, SQLAlchemy).
 - Для CPU-тяжёлых задач ни один из них не идеален — оба требуют вынесения тяжёлой работы в отдельные процессы/воркеры или в сервисы на компилируемых языках (Go, Rust).
 </content>

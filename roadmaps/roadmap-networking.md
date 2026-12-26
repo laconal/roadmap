@@ -68,7 +68,7 @@
 
 ### 10. Сети в облаке и Kubernetes
 
-- **Читать:** [[devops/cloud#Сеть VPC|VPC]], [[devops/devops-sre#2. Kubernetes глубже|Kubernetes]], [[tracks/cybersecurity#Сегментация сети|сегментация сети]].
+- **Читать:** [[devops/cloud#Сеть VPC|VPC]], [[devops/devops-sre#2. Kubernetes глубже|Kubernetes]], [[security/cybersecurity#Сегментация сети|сегментация сети]].
 - **Сделать:** проследить путь пакета между двумя подами в kind, ограничить его через NetworkPolicy (нужен CNI-плагин с её поддержкой).
 - **Результат:** видите за абстракциями те же интерфейсы, маршруты и NAT.
 
