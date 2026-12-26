@@ -47,6 +47,7 @@ Django и Node.js — по необходимости: если они встр�
 | --- | --- |
 | [networking/networking.md](networking/networking.md) | OSI/TCP-IP, TCP/UDP, DNS, TLS, балансировка, "что происходит, когда вводишь URL", сетевая диагностика, типичные проблемы |
 | [networking/network-internals.md](networking/network-internals.md) | Книга: сеть изнутри — физический уровень (медь, оптика, радио), Ethernet и ARP, IP, ICMP и NAT, TCP и UDP изнутри, DHCP, NTP, SSH, FTP, SMTP, TLS и DNS изнутри, путь пакета через ядро, netfilter, iptables, nftables, ufw, Docker и межсетевой экран, разбор инцидента |
+| [networking/infrastructure.md](networking/infrastructure.md) | Сети за пределами одного хоста: VLAN, маршрутизация (OSPF, BGP), VPN (WireGuard, IPsec), overlay (VXLAN), anycast, IPv6 подробнее |
 | [networking/client-server-communication.md](networking/client-server-communication.md) | Книга: как программы обмениваются данными — HTTP/1.1, 2 и 3, CORS, cURL от и до, форматы данных, REST, RPC (JSON-RPC, gRPC), SOAP, GraphQL, polling, SSE, WebSocket, WebRTC, push, брокеры и MQTT, выбор подхода |
 | [networking/reverse-proxy.md](networking/reverse-proxy.md) | Reverse proxy: архитектура и конфигурация Nginx (location, proxy_pass, буферизация, кэш, rate limit, коды 502/504/499), Traefik, Caddy, сравнение и выбор |
 
@@ -81,6 +82,7 @@ Django и Node.js — по необходимости: если они встр�
 | Файл | О чём |
 | --- | --- |
 | [security/security.md](security/security.md) | OWASP, инъекции, XSS, CSRF, SSRF, контроль доступа, RBAC в БД, секреты, заголовки, зависимости |
+| [security/pentest-practice.md](security/pentest-practice.md) | Практика пентеста на полигонах: nmap/NSE, hashcat и John, Hydra, sqlmap, Metasploit, aircrack-ng, Burp/ZAP, перебор путей, авторизованная phishing-симуляция — с защитными выводами |
 | [security/tools.md](security/tools.md) | Карта инструментов: разведка, сканирование, анализ трафика, тест веб-приложений, подбор и эксплуатация в пентесте, IDS/IPS, сканеры, EDR, threat intelligence, форензика |
 | [security/cybersecurity.md](security/cybersecurity.md) | Криптография для инженера, моделирование угроз (STRIDE), программа AppSec, атаки на API/JWT/OAuth, race conditions, smuggling, облако и Kubernetes, IAM и MFA, SIEM и реагирование, supply chain, GRC |
 
