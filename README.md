@@ -39,8 +39,22 @@ Django и Node.js — по необходимости: если они встр�
 | --- | --- |
 | [linux/system.md](linux/system.md) | Как устроены GNU, Linux, дистрибутивы и пакеты; загрузка системы; dpkg и apt; доверие и подписи; философия Unix |
 | [linux/linux-basics.md](linux/linux-basics.md) | Ядро и системные вызовы, shell, иноды и ссылки, дескрипторы и каналы, права, fork/exec и сигналы, grep/awk/sed, скрипты на Bash, пакеты |
+| [linux/linux-filesystem.md](linux/linux-filesystem.md) | Структура каталогов: FHS, `/etc` и drop-in-файлы, `/usr`, `/var`, `/run` и `/tmp`, `/proc`, `/sys`, `/dev`, XDG, куда положить свой сервис, что бэкапить, откуда взялся файл |
+| [linux/linux-commands.md](linux/linux-commands.md) | Команды на каждый день: `echo` и `printf`, файлы и поиск, `jq`, `xargs`, `python3 -m ...`, `tar` и `rsync`, SSH-конфигурация, `tmux`, горячие клавиши, опасные команды |
+| [linux/linux-diagnostics.md](linux/linux-diagnostics.md) | Наблюдение за системой: `journalctl`, `systemctl`, `htop`, `ps`, `ss`, `lsof`, `strace` — ключи, чтение вывода, типичные ошибки, разбор «сервис не отвечает» |
 | [linux/sysadmin.md](linux/sysadmin.md) | Загрузка, systemd, процессы, память, CPU, диски (LVM, RAID, ФС), сеть и netfilter, hardening, SELinux, бэкапы, Ansible, методология диагностики (USE, 60 секунд) |
 | [linux/bytes-and-disks.md](linux/bytes-and-disks.md) | Биты и байты, куда "пропадают" гигабайты, устройство HDD и SSD, путь записи и чтения через ядро, что теряется при отключении питания |
+| [linux/linux-advanced.md](linux/linux-advanced.md) | Механизмы ядра: цена системного вызова, виртуальная память, epoll и io_uring, планировщик, контейнер руками, eBPF и bpftrace, PAM и LDAP, D-Bus и udev, IPC и PTY, LUKS |
+| [linux/x11-wayland.md](linux/x11-wayland.md) | Графика в Linux: DRM/KMS, X11 и Wayland, XWayland, порталы и PipeWire, замены инструментов, графика на сервере и в CI, диагностика |
+
+## Android
+
+| Файл | О чём |
+| --- | --- |
+| [android/android-internals.md](android/android-internals.md) | Устройство системы: отличия от обычного Linux, загрузка и разделы, Binder, Zygote и lmkd, ART, отрисовка, файлы и APK, версии API |
+| [android/android-api.md](android/android-api.md) | Компоненты и Intent, жизненный цикл, корутины, фоновая работа, разрешения, push, связь с backend (идемпотентность, offline-first, токены, старые версии), непубличные API |
+| [android/android-security.md](android/android-security.md) | Песочница и SELinux, подпись APK, Keystore, Verified Boot, шифрование, сеть, Play Integrity, проверка своего приложения |
+| [android/android-tools.md](android/android-tools.md) | Меню разработчика и скрытые возможности, `adb`, `pm`, `am`, `dumpsys`, `settings`, `logcat`, Perfetto, fastboot, Linux на телефоне |
 
 ## Сети
 

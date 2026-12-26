@@ -125,7 +125,7 @@ path "secret/data/orders/*" {
 - Основа — [[devops/kubernetes|kubernetes]] и [[devops/devops-sre|devops-sre]].
 - Секреты с позиции безопасности — [[security/security#Secrets management (управление секретами)|security]], [[security/cybersecurity|cybersecurity]].
 - Трафик и mTLS опираются на [[networking/infrastructure|infrastructure]] и [[math/cryptography|cryptography]] (TLS).
-- eBPF для диагностики — [[linux/sysadmin|sysadmin]].
+- eBPF для диагностики — [[linux-advanced#6. eBPF и bpftrace|linux-advanced]].
 - Порядок изучения — [[roadmap-devops]].
 
 Документация: HashiCorp Vault, Istio и Linkerd, Cilium; «Learning eBPF» (Лиз Райс), «BPF Performance Tools» (Брендан Грегг).
