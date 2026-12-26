@@ -13,10 +13,10 @@
 | Реализовать Multi-tenancy | Изоляция данных между tenants | [[architecture]] (модели, RLS) |
 | Оптимизировать SQL | Устранение N+1 и медленных запросов | [[database]] (EXPLAIN, индексы, N+1), [[django]] |
 | Реализовать Background Jobs | Retry, idempotency, failure handling | [[distributed-systems]] (Celery, DLQ, Outbox) |
-| Настроить Docker | Воспроизводимое окружение | [[devops]] |
-| Настроить CI/CD | Автоматизированное тестирование и deployment | [[devops]], [[git]] |
+| Настроить Docker | Воспроизводимое окружение | [[devops/devops\|devops]] |
+| Настроить CI/CD | Автоматизированное тестирование и deployment | [[devops/devops\|devops]], [[devops/git\|git]] |
 | Написать тесты | Unit + Integration | [[testing]] |
-| Разобраться с production bug | Найти root cause и устранить причину | [[soft-skills]], [[devops]] (диагностика) |
+| Разобраться с production bug | Найти root cause и устранить причину | [[soft-skills]], [[devops/devops\|devops]] (диагностика) |
 
 ---
 
@@ -217,10 +217,10 @@ async def payment_webhook(request: Request):
 
 ### Шаг 10. Наблюдаемость и production
 
-- **Метрики**: доля успешных продлений, количество подписок в `past_due`, ошибки провайдера по типам, задержка обработки вебхуков, lag очереди задач (см. [[devops]]).
+- **Метрики**: доля успешных продлений, количество подписок в `past_due`, ошибки провайдера по типам, задержка обработки вебхуков, lag очереди задач (см. [[devops/devops|devops]]).
 - **Алерты**: резкое падение доли успешных платежей (проблема у провайдера или у нас), растущая очередь неотправленных сообщений Outbox, вебхуки с неверной подписью.
 - **Логи** с `subscription_id`/`invoice_id`/request ID — чтобы поддержка могла восстановить историю конкретного клиента.
-- **Миграции** — expand/contract, если система уже работает (см. [[devops]]).
+- **Миграции** — expand/contract, если система уже работает (см. [[devops/devops|devops]]).
 - **Безопасность**: данные карт не хранить у себя вообще — только токен карты от провайдера (это резко снижает требования стандарта PCI DSS — Payment Card Industry Data Security Standard), секреты провайдера — в secret manager (см. [[security]]).
 
 ### Что здесь главное

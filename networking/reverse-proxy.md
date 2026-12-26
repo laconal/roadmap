@@ -1,6 +1,6 @@
 # Reverse proxy: Nginx, Traefik, Caddy
 
-Перед почти любым production backend-сервисом стоит reverse proxy. Если понимать, что он делает с запросом по пути к приложению, можно самостоятельно поправить его конфигурацию, а по коду ошибки (502, 504, 499, 413) — сразу увидеть, где искать причину. Связанные темы: [[networking/networking|networking]] (TCP, TLS, балансировка, keep-alive), [[devops]] (Docker, Kubernetes, мониторинг), [[fastapi]] (Uvicorn, ASGI). Каждый термин поясняется в скобках при первом использовании.
+Перед почти любым production backend-сервисом стоит reverse proxy. Если понимать, что он делает с запросом по пути к приложению, можно самостоятельно поправить его конфигурацию, а по коду ошибки (502, 504, 499, 413) — сразу увидеть, где искать причину. Связанные темы: [[networking/networking|networking]] (TCP, TLS, балансировка, keep-alive), [[devops/devops|devops]] (Docker, Kubernetes, мониторинг), [[fastapi]] (Uvicorn, ASGI). Каждый термин поясняется в скобках при первом использовании.
 
 ## Что такое reverse proxy
 
@@ -16,9 +16,9 @@
 ```
 
 Похожие понятия, которые часто путают:
-- **Балансировщик нагрузки (load balancer)** — одна из функций reverse proxy: распределять запросы между несколькими серверами. Облачный балансировщик (AWS ALB, см. [[cloud]]) — по сути managed reverse proxy.
+- **Балансировщик нагрузки (load balancer)** — одна из функций reverse proxy: распределять запросы между несколькими серверами. Облачный балансировщик (AWS ALB, см. [[devops/cloud|cloud]]) — по сути managed reverse proxy.
 - **API Gateway** (см. [[architecture]]) — reverse proxy с упором на API: аутентификация, квоты, маршрутизация между микросервисами.
-- **Ingress controller** в Kubernetes (см. [[devops]]) — reverse proxy, конфигурация которого строится автоматически из объектов Kubernetes.
+- **Ingress controller** в Kubernetes (см. [[devops/devops|devops]]) — reverse proxy, конфигурация которого строится автоматически из объектов Kubernetes.
 
 ## Зачем он нужен перед Python-приложением
 
@@ -335,7 +335,7 @@ real_ip_header X-Forwarded-For;
 real_ip_recursive on;                  # пропустить все доверенные адреса в цепочке, взять первый недоверенный
 ```
 
-Доверять `X-Forwarded-For` от любого источника нельзя: клиент сам может прислать `X-Forwarded-For: 1.2.3.4` и обойти лимиты по IP (см. [[devops]]). То же правило действует в приложении: `uvicorn --proxy-headers --forwarded-allow-ips=<адрес Nginx>`.
+Доверять `X-Forwarded-For` от любого источника нельзя: клиент сам может прислать `X-Forwarded-For: 1.2.3.4` и обойти лимиты по IP (см. [[devops/devops|devops]]). То же правило действует в приложении: `uvicorn --proxy-headers --forwarded-allow-ips=<адрес Nginx>`.
 
 ### X-Accel-Redirect: приложение проверяет права, Nginx отдаёт файл
 
@@ -357,7 +357,7 @@ def download_invoice(invoice_id: int, user: CurrentUser, db: DbSession):
     return Response(headers={"X-Accel-Redirect": f"/protected/invoices/{invoice.file_name}"})
 ```
 
-Для файлов в S3 аналог — presigned URL (см. [[cloud]]).
+Для файлов в S3 аналог — presigned URL (см. [[devops/cloud|cloud]]).
 
 ### Логи: где тратится время
 
@@ -638,7 +638,7 @@ https:// {
 **Другие варианты, о которых стоит знать:**
 - **HAProxy** — специализированный высокопроизводительный балансировщик (L4 и L7) с очень развитыми health checks. Часто стоит перед базами данных и в высоконагруженных системах.
 - **Envoy** — прокси от Lyft, основа service mesh (Istio) и многих API Gateway. Конфигурируется по API, имеет развитые встроенные механизмы retry, circuit breaking и трассировки (см. [[distributed-systems]]).
-- **Облачные балансировщики** (AWS ALB, GCP Load Balancer, Yandex ALB — см. [[cloud]]) — managed reverse proxy. В облаке часто достаточно их одних, без собственного Nginx.
+- **Облачные балансировщики** (AWS ALB, GCP Load Balancer, Yandex ALB — см. [[devops/cloud|cloud]]) — managed reverse proxy. В облаке часто достаточно их одних, без собственного Nginx.
 - **Kubernetes**: популярный ingress controller **ingress-nginx** (на базе Nginx) в ноябре 2025 года объявлен проектом, поддержка которого прекращается. Новые кластеры всё чаще используют **Gateway API** — более выразительную стандартную замену объекта `Ingress`, которую поддерживают Traefik, Envoy Gateway, Istio, NGINX Gateway Fabric и другие.
 
 ---
@@ -656,4 +656,4 @@ https:// {
 - [ ] Не отдаются dot-файлы, скрыта версия сервера, служебные интерфейсы (dashboard, `/metrics`, admin) закрыты от интернета.
 - [ ] Логи в JSON со временем upstream и request ID.
 - [ ] Health checks настроены, неисправные экземпляры исключаются из балансировки.
-- [ ] Конфигурация проверяется перед применением (`nginx -t`) и хранится в git (см. [[git]]), а не правится вручную на сервере.
+- [ ] Конфигурация проверяется перед применением (`nginx -t`) и хранится в git (см. [[devops/git|git]]), а не правится вручную на сервере.

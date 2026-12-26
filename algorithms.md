@@ -188,7 +188,7 @@ def min_capacity(weights: list[int], days: int) -> int:
     return lo
 ```
 
-Та же идея в практике: `git bisect` (см. [[git]]) — бинарный поиск по истории коммитов.
+Та же идея в практике: `git bisect` (см. [[devops/git|git]]) — бинарный поиск по истории коммитов.
 
 ## Стек и очередь
 
