@@ -65,6 +65,8 @@ Django и Node.js — по необходимости: если они встр�
 | [devops/kubernetes.md](devops/kubernetes.md) | Развёртывание приложения с нуля, сеть, обновления, данные, Kustomize и Helm, RBAC, схема диагностики |
 | [devops/monitoring.md](devops/monitoring.md) | Prometheus, Grafana, Alertmanager: стек, метрики приложения, PromQL, алерты с тестами, дашборды |
 | [devops/logging.md](devops/logging.md) | Структурированные логи, сбор через Alloy, Loki и LogQL, выбор хранилища, объём и стоимость |
+| [devops/tracing.md](devops/tracing.md) | Распределённая трассировка: спаны и контекст, OpenTelemetry, инструментирование FastAPI, Jaeger и Tempo, OTel Collector, сэмплирование, связка с метриками и логами |
+| [devops/platform.md](devops/platform.md) | Платформенный слой: управление секретами (Vault, динамические креды), service mesh (Istio/Linkerd, mTLS), eBPF (Cilium, наблюдаемость, безопасность) |
 | [devops/git.md](devops/git.md) | Ветвление, merge/rebase, code review, Conventional Commits, SemVer, bisect, reflog, pre-commit |
 | [devops/cloud.md](devops/cloud.md) | Регионы/AZ, IAM, вычисления, VPC, S3, managed-БД, SQS/SNS, секреты, Terraform, стоимость, соответствие AWS / GCP / Yandex Cloud |
 | [devops/devops-sre.md](devops/devops-sre.md) | Контейнеры изнутри (namespaces, cgroups), Kubernetes глубже, GitOps, CI/CD и supply chain, Terraform в масштабе, Prometheus/PromQL, SLO и burn rate, инциденты, DR, platform engineering, FinOps |
