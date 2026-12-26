@@ -15,6 +15,7 @@
 | [backend/django.md](backend/django.md) | Django ORM, DRF, Channels, фоновые задачи, транзакции, оптимизация QuerySet |
 | [backend/nodejs.md](backend/nodejs.md) | Устройство Node.js: V8, libuv, фазы event loop, микрозадачи, потоки, streams, модули, сравнение с asyncio |
 | [backend/api.md](backend/api.md) | REST, HTTP, пагинация, версионирование, rate limiting, вебхуки, idempotency, OAuth2/OIDC, gRPC, GraphQL |
+| [backend/performance.md](backend/performance.md) | Производительность и устойчивость: профилирование (cProfile, py-spy), кэширование (cache-aside, stampede), асинхронные ловушки, таймауты/повторы/предохранитель, нагрузочное тестирование |
 | [backend/testing.md](backend/testing.md) | Unit/Integration/E2E, моки и fake'и, pytest, Testcontainers, property-based, contract, нагрузочные тесты |
 | [backend/algorithms.md](backend/algorithms.md) | Big-O, структуры данных Python, паттерны задач (хэши, два указателя, окно, бинпоиск, графы, DP), LRU, rate limiter, как решать на интервью |
 | [backend/practice.md](backend/practice.md) | Практические задачи, сквозной пример "система подписок", уровень компонента и уровень системы |
