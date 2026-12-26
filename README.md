@@ -1,10 +1,31 @@
-# Roadmap: Middle Python Backend Engineer
+# Личный roadmap: backend и смежные направления
 
-Разбор компетенций Middle Backend Engineer: что означает каждый пункт, как это работает "под капотом" и на что обращать внимание на практике. Термины поясняются в скобках при первом упоминании, файлы ссылаются друг на друга через `[[имя-файла]]`.
+База знаний backend-разработчика (основной стек — Python), который хочет понимать систему целиком: сети, Linux, DevOps, базы данных, безопасность и архитектуру. Материалы объясняют, как всё работает "под капотом" и на что обращать внимание на практике. Термины поясняются в скобках при первом упоминании, файлы ссылаются друг на друга через `[[имя-файла]]`.
 
 English version: [en/README.md](en/README.md)
 
-## Основные разделы
+## С чего начать
+
+**[Карта направлений](roadmaps/README.md)** — маршруты по сетям, Linux, DevOps, базам данных, безопасности, архитектуре и backend: что читать, в каком порядке и что сделать руками, на фундаментальном и продвинутом уровне. Таблицы ниже — каталог самих материалов.
+
+## Linux
+
+| Файл | О чём |
+| --- | --- |
+| [linux/linux-basics.md](linux/linux-basics.md) | Ядро и системные вызовы, shell, иноды и ссылки, дескрипторы и каналы, права, fork/exec и сигналы, grep/awk/sed, скрипты на Bash, пакеты |
+| [linux/sysadmin.md](linux/sysadmin.md) | Загрузка, systemd, процессы, память, CPU, диски (LVM, RAID, ФС), сеть и netfilter, hardening, SELinux, бэкапы, Ansible, методология диагностики (USE, 60 секунд) |
+| [linux/bytes-and-disks.md](linux/bytes-and-disks.md) | Биты и байты, куда "пропадают" гигабайты, устройство HDD и SSD, путь записи и чтения через ядро, что теряется при отключении питания |
+
+## Сети
+
+| Файл | О чём |
+| --- | --- |
+| [networking/networking.md](networking/networking.md) | OSI/TCP-IP, TCP/UDP, DNS, TLS, балансировка, "что происходит, когда вводишь URL", сетевая диагностика, типичные проблемы |
+| [networking/network-internals.md](networking/network-internals.md) | Книга: сеть изнутри — физический уровень (медь, оптика, радио), Ethernet и ARP, IP, ICMP и NAT, TCP и UDP изнутри, DHCP, NTP, SSH, FTP, SMTP, TLS и DNS изнутри, путь пакета через ядро, netfilter, iptables, nftables, ufw, Docker и межсетевой экран, разбор инцидента |
+| [networking/client-server-communication.md](networking/client-server-communication.md) | Книга: как программы обмениваются данными — HTTP/1.1, 2 и 3, CORS, cURL от и до, форматы данных, REST, RPC (JSON-RPC, gRPC), SOAP, GraphQL, polling, SSE, WebSocket, WebRTC, push, брокеры и MQTT, выбор подхода |
+| [networking/reverse-proxy.md](networking/reverse-proxy.md) | Reverse proxy: архитектура и конфигурация Nginx (location, proxy_pass, буферизация, кэш, rate limit, коды 502/504/499), Traefik, Caddy, сравнение и выбор |
+
+## Backend: основные разделы
 
 | #     | Файл                                             | О чём                                                                                                                                                                                                                             |
 | ----- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -20,16 +41,12 @@ English version: [en/README.md](en/README.md)
 | 10    | [git.md](git.md)                                 | Ветвление, merge/rebase, code review, Conventional Commits, SemVer, bisect, reflog, pre-commit                                                                                                                                    |
 | 11    | [soft-skills.md](soft-skills.md)                 | Декомпозиция, оценка, решения, техдолг, root cause, design docs/ADR, инциденты, legacy                                                                                                                                            |
 | —     | [process.md](process.md)                         | Agile и Lean, Scrum (роли, события, артефакты, Definition of Done), Kanban и WIP-лимиты, XP, оценка задач (story points, planning poker, прогнозирование), user stories и разбиение задач, метрики, масштабирование, антипаттерны |
-| 12–13 | [practice.md](practice.md)                       | Практические задачи уровня Middle, сквозной пример "система подписок", Middle vs Senior                                                                                                                                           |
+| 12–13 | [practice.md](practice.md)                       | Практические задачи, сквозной пример "система подписок", уровень компонента и уровень системы                                                                                                                                           |
 
 ## Смежные темы и подготовка к собеседованию
 
 | Файл                                                             | О чём                                                                                                                                                                                                                                                                    |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [networking.md](networking.md)                                   | OSI/TCP-IP, TCP/UDP, DNS, TLS, балансировка, "что происходит, когда вводишь URL", сетевая диагностика, типичные проблемы                                                                                                                                                 |
-| [network-internals.md](network-internals.md)                     | Книга: сеть изнутри — физический уровень (медь, оптика, радио), Ethernet и ARP, IP, ICMP и NAT, TCP и UDP изнутри, DHCP, NTP, SSH, FTP, SMTP, TLS и DNS изнутри, путь пакета через ядро, netfilter, iptables, nftables, ufw, Docker и межсетевой экран, разбор инцидента |
-| [client-server-communication.md](client-server-communication.md) | Книга: как программы обмениваются данными — HTTP/1.1, 2 и 3, CORS, cURL от и до, форматы данных, REST, RPC (JSON-RPC, gRPC), SOAP, GraphQL, polling, SSE, WebSocket, WebRTC, push, брокеры и MQTT, выбор подхода                                                         |
-| [reverse-proxy.md](reverse-proxy.md)                             | Reverse proxy: архитектура и конфигурация Nginx (location, proxy_pass, буферизация, кэш, rate limit, коды 502/504/499), Traefik, Caddy, сравнение и выбор                                                                                                                |
 | [cloud.md](cloud.md)                                             | Регионы/AZ, IAM, вычисления, VPC, S3, managed-БД, SQS/SNS, секреты, Terraform, стоимость, соответствие AWS / GCP / Yandex Cloud                                                                                                                                          |
 | [algorithms.md](algorithms.md)                                   | Big-O, структуры данных Python, паттерны задач (хэши, два указателя, окно, бинпоиск, графы, DP), LRU, rate limiter, как решать на интервью                                                                                                                               |
 | [system-design.md](system-design.md)                             | План ответа на system design интервью, оценка масштаба, масштабирование и шардирование, разборы: сокращатель ссылок, rate limiter, лента, чат                                                                                                                            |
@@ -58,19 +75,20 @@ English version: [en/README.md](en/README.md)
 | [django.md](django.md) | Django ORM, DRF, Channels, фоновые задачи, транзакции, оптимизация QuerySet                               |
 | [nodejs.md](nodejs.md) | Устройство Node.js: V8, libuv, фазы event loop, микрозадачи, потоки, streams, модули, сравнение с asyncio |
 
-## Смежные направления (уровень Middle–Senior)
+## Смежные направления
 
-Отдельные треки для тех, кто хочет выйти за рамки backend-разработки. Каждый файл начинается с разницы ожиданий Middle и Senior и заканчивается вопросами с собеседований, практическими заданиями и порядком изучения. Они опираются на основные разделы выше и ссылаются на них, а не повторяют.
+Подробные материалы по направлениям за рамками backend-разработки. Каждый файл начинается со сравнения двух уровней и заканчивается вопросами с собеседований, практическими заданиями и порядком изучения. Они опираются на основные разделы выше и ссылаются на них, а не повторяют.
 
 | Файл                                                           | О чём                                                                                                                                                                                                          |
 | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [tracks/devops-sre.md](tracks/devops-sre.md)                   | Контейнеры изнутри (namespaces, cgroups), Kubernetes глубже, GitOps, CI/CD и supply chain, Terraform в масштабе, Prometheus/PromQL, SLO и burn rate, инциденты, DR, platform engineering, FinOps               |
 | [tracks/system-architecture.md](tracks/system-architecture.md) | Атрибуты качества и компромиссы, C4/arc42/ADR, стили и границы систем, context mapping, Team Topologies, интеграция данных, надёжность, теория очередей (закон Литтла), эволюционная архитектура, build vs buy |
-| [tracks/sysadmin.md](tracks/sysadmin.md)                       | Загрузка, systemd, процессы, память, CPU, диски (LVM, RAID, ФС), сеть и netfilter, hardening, SELinux, бэкапы, Ansible, методология диагностики (USE, 60 секунд)                                               |
 | [tracks/dba.md](tracks/dba.md)                                 | PostgreSQL изнутри: конфигурация, WAL, VACUUM и wraparound, блокировки, pg_stat_statements, мониторинг, репликация и Patroni, пулинг, безопасные миграции, бэкапы/PITR, обновления; MySQL и OLAP               |
 | [tracks/cybersecurity.md](tracks/cybersecurity.md)             | Криптография для инженера, моделирование угроз (STRIDE), программа AppSec, атаки на API/JWT/OAuth, race conditions, smuggling, облако и Kubernetes, IAM и MFA, SIEM и реагирование, supply chain, GRC          |
 
-## Как изучать
+## Порядок изучения backend-разделов
+
+Подробнее — в [маршруте по backend](roadmaps/roadmap-backend.md), остальные направления — в [карте](roadmaps/README.md).
 
 1. **Фундамент**: python → database → networking → fastapi. Без уверенного Python, SQL, понимания сети и asyncio всё остальное строится на песке.
 2. **Проектирование**: api → architecture → security.
