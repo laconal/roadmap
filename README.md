@@ -99,6 +99,8 @@ Django и Node.js — по необходимости: если они встр�
 | [architecture/system-design.md](architecture/system-design.md) | План ответа на system design интервью, оценка масштаба, масштабирование и шардирование, разборы: сокращатель ссылок, rate limiter, лента, чат |
 | [architecture/system-architecture.md](architecture/system-architecture.md) | Атрибуты качества и компромиссы, C4/arc42/ADR, стили и границы систем, context mapping, Team Topologies, интеграция данных, надёжность, теория очередей (закон Литтла), эволюционная архитектура, build vs buy |
 | [architecture/blockchain.md](architecture/blockchain.md) | Блокчейн: криптографические кирпичи, цепочка и неизменяемость, консенсус (PoW/PoS), смарт-контракты, когда он уместен, а когда лишний |
+| [architecture/data-architecture.md](architecture/data-architecture.md) | Архитектура данных: DWH, data lake, lakehouse, ETL/ELT и CDC, потоковая обработка (Kafka Streams, Flink), Lambda/Kappa, data mesh |
+| [architecture/enterprise-architecture.md](architecture/enterprise-architecture.md) | Корпоративная архитектура: уровни архитектора, TOGAF (ADM), ArchiMate, baseline/target и gap analysis, польза против бюрократии |
 | [architecture/seaweedfs.md](architecture/seaweedfs.md) | Разбор реального распределённого хранилища: volume, master, filer, S3, репликация и erasure coding, подводные камни |
 
 ## Командная работа

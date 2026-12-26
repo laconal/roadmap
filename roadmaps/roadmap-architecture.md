@@ -74,6 +74,22 @@
 
 ---
 
+### Отдельная тема: архитектура данных
+
+Как организованы потоки данных во всей компании — на стыке с базами и распределёнными системами.
+
+- **Читать:** [[architecture/data-architecture|data-architecture]] после [[databases/data-stores|data-stores]] и [[architecture/distributed-systems|distributed-systems]].
+- **Сделать:** задания 1, 2 и 4 из [[architecture/data-architecture#Практические задания|практики]]: CDC из PostgreSQL в Kafka, витрина с dbt-моделью, раскладка своих сервисов по принципам data mesh.
+- **Результат:** выбираете между DWH, data lake и lakehouse, batch и потоком, централизацией и data mesh по масштабу.
+
+### Отдельная тема: корпоративная архитектура
+
+Уровень всего ИТ-ландшафта организации: как сотни систем служат бизнес-целям.
+
+- **Читать:** [[architecture/enterprise-architecture|enterprise-architecture]].
+- **Сделать:** задания 1–3 из [[architecture/enterprise-architecture#Практические задания|практики]]: карта способностей, baseline/target с gap analysis, сценарий в трёх слоях ArchiMate.
+- **Результат:** знаете язык и рамки (TOGAF, ArchiMate) и трезво оцениваете, где они помогают, а где бюрократия.
+
 ### Отдельная тема: блокчейн
 
 Распределённый реестр без доверенного посредника — на стыке распределённых систем, криптографии и безопасности.
@@ -84,7 +100,6 @@
 
 ## Чего в материалах пока нет
 
-- Архитектура данных: хранилища (DWH), data lake, потоковая обработка (Flink, Kafka Streams).
-- Корпоративная архитектура: TOGAF, ArchiMate.
+- Потоковая обработка (Flink, Kafka Streams) разобрана обзорно, без готового стенда.
 
 Книги — в конце файла [[architecture/system-architecture#Что читать дальше|system-architecture]]. Если выбирать одну, то "Designing Data-Intensive Applications" Мартина Клеппмана.
