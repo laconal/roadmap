@@ -36,6 +36,7 @@ Django и Node.js — по необходимости: если они встр�
 
 | Файл | О чём |
 | --- | --- |
+| [linux/system.md](linux/system.md) | Как устроены GNU, Linux, дистрибутивы и пакеты; загрузка системы; dpkg и apt; доверие и подписи; философия Unix |
 | [linux/linux-basics.md](linux/linux-basics.md) | Ядро и системные вызовы, shell, иноды и ссылки, дескрипторы и каналы, права, fork/exec и сигналы, grep/awk/sed, скрипты на Bash, пакеты |
 | [linux/sysadmin.md](linux/sysadmin.md) | Загрузка, systemd, процессы, память, CPU, диски (LVM, RAID, ФС), сеть и netfilter, hardening, SELinux, бэкапы, Ansible, методология диагностики (USE, 60 секунд) |
 | [linux/bytes-and-disks.md](linux/bytes-and-disks.md) | Биты и байты, куда "пропадают" гигабайты, устройство HDD и SSD, путь записи и чтения через ядро, что теряется при отключении питания |
@@ -80,6 +81,7 @@ Django и Node.js — по необходимости: если они встр�
 | Файл | О чём |
 | --- | --- |
 | [security/security.md](security/security.md) | OWASP, инъекции, XSS, CSRF, SSRF, контроль доступа, RBAC в БД, секреты, заголовки, зависимости |
+| [security/tools.md](security/tools.md) | Карта инструментов: разведка, сканирование, анализ трафика, тест веб-приложений, подбор и эксплуатация в пентесте, IDS/IPS, сканеры, EDR, threat intelligence, форензика |
 | [security/cybersecurity.md](security/cybersecurity.md) | Криптография для инженера, моделирование угроз (STRIDE), программа AppSec, атаки на API/JWT/OAuth, race conditions, smuggling, облако и Kubernetes, IAM и MFA, SIEM и реагирование, supply chain, GRC |
 
 ## Архитектура
@@ -90,6 +92,7 @@ Django и Node.js — по необходимости: если они встр�
 | [architecture/distributed-systems.md](architecture/distributed-systems.md) | Брокеры, гарантии доставки, retry, DLQ, Saga, Outbox, Circuit Breaker, Celery/Kafka/RabbitMQ |
 | [architecture/system-design.md](architecture/system-design.md) | План ответа на system design интервью, оценка масштаба, масштабирование и шардирование, разборы: сокращатель ссылок, rate limiter, лента, чат |
 | [architecture/system-architecture.md](architecture/system-architecture.md) | Атрибуты качества и компромиссы, C4/arc42/ADR, стили и границы систем, context mapping, Team Topologies, интеграция данных, надёжность, теория очередей (закон Литтла), эволюционная архитектура, build vs buy |
+| [architecture/blockchain.md](architecture/blockchain.md) | Блокчейн: криптографические кирпичи, цепочка и неизменяемость, консенсус (PoW/PoS), смарт-контракты, когда он уместен, а когда лишний |
 | [architecture/seaweedfs.md](architecture/seaweedfs.md) | Разбор реального распределённого хранилища: volume, master, filer, S3, репликация и erasure coding, подводные камни |
 
 ## Командная работа
