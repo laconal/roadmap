@@ -75,6 +75,7 @@ Django и Node.js — по необходимости: если они встр�
 | Файл | О чём |
 | --- | --- |
 | [databases/database.md](databases/database.md) | PostgreSQL (SQL, индексы, EXPLAIN, транзакции, MVCC, блокировки, миграции), SQLAlchemy, Redis, NoSQL, репликация, пулы соединений |
+| [databases/data-stores.md](databases/data-stores.md) | Хранилище под задачу: OLAP (ClickHouse), поиск (Elasticsearch), векторы (pgvector), time-series, wide-column (Cassandra), шардирование (Citus), polyglot persistence |
 | [databases/dba.md](databases/dba.md) | PostgreSQL изнутри: конфигурация, WAL, VACUUM и wraparound, блокировки, pg_stat_statements, мониторинг, репликация и Patroni, пулинг, безопасные миграции, бэкапы/PITR, обновления; MySQL и OLAP |
 
 ## Безопасность
