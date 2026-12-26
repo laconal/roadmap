@@ -86,6 +86,7 @@ Django и Node.js — по необходимости: если они встр�
 | Файл | О чём |
 | --- | --- |
 | [security/security.md](security/security.md) | OWASP, инъекции, XSS, CSRF, SSRF, контроль доступа, RBAC в БД, секреты, заголовки, зависимости |
+| [security/pentest.md](security/pentest.md) | Методология пентеста: бесплатная домашняя лаборатория, фазы (разведка → перечисление → эксплуатация → повышение прав → пост-эксплуатация), разбор на DVWA, повышение прав в Linux, отчёт |
 | [security/pentest-practice.md](security/pentest-practice.md) | Практика пентеста на полигонах: nmap/NSE, hashcat и John, Hydra, sqlmap, Metasploit, aircrack-ng, Burp/ZAP, перебор путей, авторизованная phishing-симуляция — с защитными выводами |
 | [security/tools.md](security/tools.md) | Карта инструментов: разведка, сканирование, анализ трафика, тест веб-приложений, подбор и эксплуатация в пентесте, IDS/IPS, сканеры, EDR, threat intelligence, форензика |
 | [security/cybersecurity.md](security/cybersecurity.md) | Криптография для инженера, моделирование угроз (STRIDE), программа AppSec, атаки на API/JWT/OAuth, race conditions, smuggling, облако и Kubernetes, IAM и MFA, SIEM и реагирование, supply chain, GRC |
