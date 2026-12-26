@@ -741,7 +741,7 @@ CREATE INDEX idx_articles_search ON articles USING GIN (search);
 SELECT * FROM articles WHERE search @@ to_tsquery('russian', 'база & данных');
 ```
 
-`tsvector` — документ, разобранный на нормализованные словоформы (лексемы: "базами", "базе" → "баз"), `tsquery` — поисковый запрос. Встроенного поиска PostgreSQL хватает для многих задач; к Elasticsearch/OpenSearch переходят при сложном ранжировании, нечётком поиске (опечатки), фасетах и больших объёмах — ценой отдельной системы и eventual consistency между БД и поисковым индексом (см. [[architecture/distributed-systems|distributed-systems]]).
+`tsvector` — документ, разобранный на нормализованные словоформы (лексемы: "базами", "базе" → "баз"), `tsquery` — поисковый запрос. Встроенного поиска PostgreSQL хватает для многих задач; к Elasticsearch/OpenSearch переходят при сложном ранжировании, нечётком поиске (опечатки), фасетах и больших объёмах — ценой отдельной системы и eventual consistency между БД и поисковым индексом (см. [[architecture/distributed-systems|distributed-systems]]). Как поиск устроен внутри, ловушки словоформ и триграммы — в [[regex-search]].
 
 ### Soft delete (мягкое удаление) и аудит
 

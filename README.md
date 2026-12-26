@@ -22,6 +22,9 @@
 | [backend/browser.md](backend/browser.md) | Браузер: процессы и песочница, от HTML до пикселей, блокировка отрисовки, event loop, кэш, хранилища и cookie, CSP, Core Web Vitals |
 | [backend/compilers.md](backend/compilers.md) | Компиляторы и интерпретаторы: свой язык с нуля, AST и байт-код, адаптивный CPython, JIT, LLVM и компоновка, типы, память, WebAssembly |
 | [backend/llm.md](backend/llm.md) | Языковые модели: токены, внимание, обучение, вызов API, потоки, структурированный вывод, инструменты, RAG, инъекции, стоимость, проверка качества |
+| [backend/text-and-time.md](backend/text-and-time.md) | Текст и время: UTF-8 изнутри, графемы, нормализация, подделки имён, сортировка и повреждённые индексы; часы, пояса, переводы стрелок, что хранить, границы суток |
+| [backend/regex-search.md](backend/regex-search.md) | Регулярные выражения и поиск: свой движок на автомате, ReDoS, перевёрнутый индекс и BM25 с нуля, полнотекстовый поиск и триграммы в PostgreSQL |
+| [backend/rust.md](backend/rust.md) | Rust для Python-разработчика: владение, заимствование, потоки, расширение через PyO3 с замерами, когда переписывать |
 | [backend/practice.md](backend/practice.md) | Практические задачи, сквозной пример "система подписок", уровень компонента и уровень системы |
 
 ### Порядок изучения
@@ -50,6 +53,7 @@ Django и Node.js — по необходимости: если они встр�
 | [linux/bytes-and-disks.md](linux/bytes-and-disks.md) | Биты и байты, куда "пропадают" гигабайты, устройство HDD и SSD, путь записи и чтения через ядро, что теряется при отключении питания |
 | [linux/linux-advanced.md](linux/linux-advanced.md) | Механизмы ядра: цена системного вызова, виртуальная память, epoll и io_uring, планировщик, контейнер руками, eBPF и bpftrace, PAM и LDAP, D-Bus и udev, IPC и PTY, LUKS |
 | [linux/cpu.md](linux/cpu.md) | Устройство процессора с замерами: конвейер, кэши и локальность, предсказание переходов, ложное разделение, SIMD, vCPU, x86 и ARM, закон Амдала |
+| [linux/os-from-scratch.md](linux/os-from-scratch.md) | Своя ОС с нуля: загрузочный сектор, защищённый режим, прерывания, вытесняющий планировщик, блокировки, отладка в QEMU |
 | [linux/x11-wayland.md](linux/x11-wayland.md) | Графика в Linux: DRM/KMS, X11 и Wayland, XWayland, порталы и PipeWire, замены инструментов, графика на сервере и в CI, диагностика |
 
 ## Android
@@ -71,6 +75,7 @@ Django и Node.js — по необходимости: если они встр�
 | [networking/nfc.md](networking/nfc.md) | NFC: питание метки от поля, ISO 14443 и UID, NDEF, режимы телефона (SE и HCE), вызов — ответ, бесконтактная оплата, уроки MIFARE Classic и переход на AES, проверка меток на backend |
 | [networking/bluetooth.md](networking/bluetooth.md) | Bluetooth Classic и LE, объявления и GATT, сопряжение и приватность, почему портится звук, путь данных от датчика до backend |
 | [networking/wifi-cellular.md](networking/wifi-cellular.md) | Wi-Fi и мобильная связь: диапазоны и поколения, WPA2/WPA3, соты и сон радио, CGNAT, смена сети и QUIC, выводы для backend, диагностика |
+| [networking/video-audio.md](networking/video-audio.md) | Видео и звук: что выбрасывает кодек, типы кадров, сравнение кодеков, HLS и адаптивный поток, прямой эфир, WebRTC, обработка загрузок |
 | [networking/client-server-communication.md](networking/client-server-communication.md) | Книга: как программы обмениваются данными — HTTP/1.1, 2 и 3, CORS, cURL от и до, форматы данных, REST, RPC (JSON-RPC, gRPC), SOAP, GraphQL, polling, SSE, WebSocket, WebRTC, push, брокеры и MQTT, выбор подхода |
 | [networking/reverse-proxy.md](networking/reverse-proxy.md) | Reverse proxy: что это и зачем, задачи любого прокси (буферизация, реальный IP, коды 502/504/499, цепочка таймаутов), сравнение и выбор |
 | [networking/nginx.md](networking/nginx.md) | Nginx вглубь: архитектура, location и proxy_pass, балансировка, буферизация, кэш, rate limit, X-Accel-Redirect, логи, подводные камни |
@@ -93,6 +98,9 @@ Django и Node.js — по необходимости: если они встр�
 | [devops/tracing.md](devops/tracing.md) | Распределённая трассировка: спаны и контекст, OpenTelemetry, инструментирование FastAPI, Jaeger и Tempo, OTel Collector, сэмплирование, связка с метриками и логами |
 | [devops/platform.md](devops/platform.md) | Платформенный слой: управление секретами (Vault, динамические креды), service mesh (Istio/Linkerd, mTLS), eBPF (Cilium, наблюдаемость, безопасность) |
 | [devops/git.md](devops/git.md) | Ветвление, merge/rebase, code review, Conventional Commits, SemVer, bisect, reflog, pre-commit |
+| [devops/git-internals.md](devops/git-internals.md) | Git изнутри: свой мини-Git на Python, объекты, ссылки, индекс, слияние, упаковка, восстановление потерянного |
+| [devops/chaos-dr.md](devops/chaos-dr.md) | Отказы и восстановление: проверка гипотез, портящий прокси, восстановление PostgreSQL на момент времени, уровни резерва, сценарий учения |
+| [devops/server-images.md](devops/server-images.md) | Образы серверов: cloud-init и Packer на рабочем примере, очистка и проверка образа, конвейер сборки |
 | [devops/cloud.md](devops/cloud.md) | Регионы/AZ, IAM, вычисления, VPC, S3, managed-БД, SQS/SNS, секреты, Terraform, стоимость, соответствие AWS / GCP / Yandex Cloud |
 | [devops/devops-sre.md](devops/devops-sre.md) | Контейнеры изнутри (namespaces, cgroups), Kubernetes глубже, GitOps, CI/CD и supply chain, Terraform в масштабе, Prometheus/PromQL, SLO и burn rate, инциденты, DR, platform engineering, FinOps |
 | [devops/01_JENKINS_SETUP.md](devops/01_JENKINS_SETUP.md) | Пошаговая настройка Jenkins на Debian 13: установка, файрвол, приватный репозиторий GitHub, первый пайплайн, запуск по webhook, ошибки по ходу |
@@ -104,6 +112,7 @@ Django и Node.js — по необходимости: если они встр�
 | --- | --- |
 | [databases/database.md](databases/database.md) | PostgreSQL (SQL, индексы, EXPLAIN, транзакции, MVCC, блокировки, миграции), SQLAlchemy, Redis, NoSQL, репликация, пулы соединений |
 | [databases/data-stores.md](databases/data-stores.md) | Хранилище под задачу: OLAP (ClickHouse), поиск (Elasticsearch), векторы (pgvector), time-series, wide-column (Cassandra), шардирование (Citus), polyglot persistence |
+| [databases/geodata.md](databases/geodata.md) | Геоданные: координаты и проекции, PostGIS с замерами, R-дерево, geohash и H3, движущиеся объекты, Дейкстра и A*, карты в браузере |
 | [databases/dba.md](databases/dba.md) | PostgreSQL изнутри: конфигурация, WAL, VACUUM и wraparound, блокировки, pg_stat_statements, мониторинг, репликация и Patroni, пулинг, безопасные миграции, бэкапы/PITR, обновления; MySQL и OLAP |
 
 ## Безопасность
@@ -122,12 +131,21 @@ Django и Node.js — по необходимости: если они встр�
 | --- | --- |
 | [architecture/architecture.md](architecture/architecture.md) | SOLID, Clean/Hexagonal, DDD, паттерны, монолит vs микросервисы, CQRS, multi-tenancy, кэширование |
 | [architecture/distributed-systems.md](architecture/distributed-systems.md) | Брокеры, гарантии доставки, retry, DLQ, Saga, Outbox, Circuit Breaker, Celery/Kafka/RabbitMQ |
+| [architecture/kafka.md](architecture/kafka.md) | Kafka со стендом из трёх брокеров: журнал, разделы и ключи, отказы, группы, транзакции, хранение, окна и водяные знаки, эксплуатация |
+| [architecture/consensus.md](architecture/consensus.md) | Консенсус и репликация: логические часы, кворум, Raft на Python с проверкой сбоями, ограждающие номера, CRDT |
+| [architecture/personal-data.md](architecture/personal-data.md) | Персональные данные: что ими считается, минимизация, обезличивание, удаление по запросу, сроки, журналы доступа |
 | [architecture/system-design.md](architecture/system-design.md) | План ответа на system design интервью, оценка масштаба, масштабирование и шардирование, разборы: сокращатель ссылок, rate limiter, лента, чат |
 | [architecture/system-architecture.md](architecture/system-architecture.md) | Атрибуты качества и компромиссы, C4/arc42/ADR, стили и границы систем, context mapping, Team Topologies, интеграция данных, надёжность, теория очередей (закон Литтла), эволюционная архитектура, build vs buy |
 | [architecture/blockchain.md](architecture/blockchain.md) | Блокчейн: криптографические кирпичи, цепочка и неизменяемость, консенсус (PoW/PoS), смарт-контракты, когда он уместен, а когда лишний |
 | [architecture/data-architecture.md](architecture/data-architecture.md) | Архитектура данных: DWH, data lake, lakehouse, ETL/ELT и CDC, потоковая обработка (Kafka Streams, Flink), Lambda/Kappa, data mesh |
 | [architecture/enterprise-architecture.md](architecture/enterprise-architecture.md) | Корпоративная архитектура: уровни архитектора, TOGAF (ADM), ArchiMate, baseline/target и gap analysis, польза против бюрократии |
 | [architecture/seaweedfs.md](architecture/seaweedfs.md) | Разбор реального распределённого хранилища: volume, master, filer, S3, репликация и erasure coding, подводные камни |
+
+## Электроника
+
+| Файл | О чём |
+| --- | --- |
+| [hardware/microcontrollers.md](hardware/microcontrollers.md) | Микроконтроллеры: ESP32 и MicroPython, минимум электричества, дребезг и прерывания, I²C, MQTT и связь с backend, батарея, обновление по воздуху |
 
 ## Командная работа
 

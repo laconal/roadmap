@@ -887,7 +887,7 @@ datetime.now(timezone.utc)           # правильно: aware datetime в UTC
 datetime.now(ZoneInfo("Europe/Moscow"))
 ```
 
-Правила: хранить и передавать время в UTC (в PostgreSQL — `TIMESTAMPTZ`, см. [[databases/database|database]]), переводить в локальный пояс пользователя только при отображении; никогда не сравнивать naive и aware datetime (Python бросит `TypeError`); помнить про переход на летнее время — "добавить 1 день" и "добавить 24 часа" в локальном поясе не одно и то же.
+Правила: хранить и передавать время в UTC (в PostgreSQL — `TIMESTAMPTZ`, см. [[databases/database|database]]), переводить в локальный пояс пользователя только при отображении; никогда не сравнивать naive и aware datetime (Python бросит `TypeError`); помнить про переход на летнее время — "добавить 1 день" и "добавить 24 часа" в локальном поясе не одно и то же. Подробно, с примерами, — в [[text-and-time]].
 
 ### logging — правильное логирование
 

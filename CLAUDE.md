@@ -18,7 +18,7 @@
 ## Структура
 
 - `roadmaps/` — маршруты: что читать, в каком порядке, что сделать и какой результат ожидать. Общая карта — `roadmaps/README.md`. Сами знания здесь не дублируются, только ссылки на них.
-- `backend/`, `linux/`, `networking/`, `devops/`, `databases/`, `security/`, `architecture/`, `teamwork/`, `golang/`, `android/`, `math/` — материалы, сгруппированные по темам.
+- `backend/`, `linux/`, `networking/`, `devops/`, `databases/`, `security/`, `architecture/`, `teamwork/`, `golang/`, `android/`, `hardware/`, `math/` — материалы, сгруппированные по темам.
 - В корне — только `README.md` (каталог материалов) и `CLAUDE.md`. Новые файлы класть в папку по теме и добавлять в `README.md`.
 
 Файлы маршрутов называются `roadmap-<тема>.md`, чтобы имя не совпадало с файлом материала.
