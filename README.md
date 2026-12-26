@@ -18,6 +18,10 @@
 | [backend/performance.md](backend/performance.md) | Производительность и устойчивость: профилирование (cProfile, py-spy), кэширование (cache-aside, stampede), асинхронные ловушки, таймауты/повторы/предохранитель, нагрузочное тестирование |
 | [backend/testing.md](backend/testing.md) | Unit/Integration/E2E, моки и fake'и, pytest, Testcontainers, property-based, contract, нагрузочные тесты |
 | [backend/algorithms.md](backend/algorithms.md) | Big-O, структуры данных Python, паттерны задач (хэши, два указателя, окно, бинпоиск, графы, DP), LRU, rate limiter, как решать на интервью |
+| [backend/payments.md](backend/payments.md) | Платежи: участники, авторизация и списание, неизвестный исход, вебхуки и outbox, 3-D Secure, PCI DSS, двойная запись, сверка, подписки, чарджбэки |
+| [backend/browser.md](backend/browser.md) | Браузер: процессы и песочница, от HTML до пикселей, блокировка отрисовки, event loop, кэш, хранилища и cookie, CSP, Core Web Vitals |
+| [backend/compilers.md](backend/compilers.md) | Компиляторы и интерпретаторы: свой язык с нуля, AST и байт-код, адаптивный CPython, JIT, LLVM и компоновка, типы, память, WebAssembly |
+| [backend/llm.md](backend/llm.md) | Языковые модели: токены, внимание, обучение, вызов API, потоки, структурированный вывод, инструменты, RAG, инъекции, стоимость, проверка качества |
 | [backend/practice.md](backend/practice.md) | Практические задачи, сквозной пример "система подписок", уровень компонента и уровень системы |
 
 ### Порядок изучения
@@ -45,6 +49,7 @@ Django и Node.js — по необходимости: если они встр�
 | [linux/sysadmin.md](linux/sysadmin.md) | Загрузка, systemd, процессы, память, CPU, диски (LVM, RAID, ФС), сеть и netfilter, hardening, SELinux, бэкапы, Ansible, методология диагностики (USE, 60 секунд) |
 | [linux/bytes-and-disks.md](linux/bytes-and-disks.md) | Биты и байты, куда "пропадают" гигабайты, устройство HDD и SSD, путь записи и чтения через ядро, что теряется при отключении питания |
 | [linux/linux-advanced.md](linux/linux-advanced.md) | Механизмы ядра: цена системного вызова, виртуальная память, epoll и io_uring, планировщик, контейнер руками, eBPF и bpftrace, PAM и LDAP, D-Bus и udev, IPC и PTY, LUKS |
+| [linux/cpu.md](linux/cpu.md) | Устройство процессора с замерами: конвейер, кэши и локальность, предсказание переходов, ложное разделение, SIMD, vCPU, x86 и ARM, закон Амдала |
 | [linux/x11-wayland.md](linux/x11-wayland.md) | Графика в Linux: DRM/KMS, X11 и Wayland, XWayland, порталы и PipeWire, замены инструментов, графика на сервере и в CI, диагностика |
 
 ## Android
@@ -64,6 +69,8 @@ Django и Node.js — по необходимости: если они встр�
 | [networking/network-internals.md](networking/network-internals.md) | Книга: сеть изнутри — физический уровень (медь, оптика, радио), Ethernet и ARP, IP, ICMP и NAT, TCP и UDP изнутри, DHCP, NTP, SSH, FTP, SMTP, TLS и DNS изнутри, путь пакета через ядро, netfilter, iptables, nftables, ufw, Docker и межсетевой экран, разбор инцидента |
 | [networking/infrastructure.md](networking/infrastructure.md) | Сети за пределами одного хоста: VLAN, маршрутизация (OSPF, BGP), VPN (WireGuard, IPsec), overlay (VXLAN), anycast, IPv6 подробнее |
 | [networking/nfc.md](networking/nfc.md) | NFC: питание метки от поля, ISO 14443 и UID, NDEF, режимы телефона (SE и HCE), вызов — ответ, бесконтактная оплата, уроки MIFARE Classic и переход на AES, проверка меток на backend |
+| [networking/bluetooth.md](networking/bluetooth.md) | Bluetooth Classic и LE, объявления и GATT, сопряжение и приватность, почему портится звук, путь данных от датчика до backend |
+| [networking/wifi-cellular.md](networking/wifi-cellular.md) | Wi-Fi и мобильная связь: диапазоны и поколения, WPA2/WPA3, соты и сон радио, CGNAT, смена сети и QUIC, выводы для backend, диагностика |
 | [networking/client-server-communication.md](networking/client-server-communication.md) | Книга: как программы обмениваются данными — HTTP/1.1, 2 и 3, CORS, cURL от и до, форматы данных, REST, RPC (JSON-RPC, gRPC), SOAP, GraphQL, polling, SSE, WebSocket, WebRTC, push, брокеры и MQTT, выбор подхода |
 | [networking/reverse-proxy.md](networking/reverse-proxy.md) | Reverse proxy: что это и зачем, задачи любого прокси (буферизация, реальный IP, коды 502/504/499, цепочка таймаутов), сравнение и выбор |
 | [networking/nginx.md](networking/nginx.md) | Nginx вглубь: архитектура, location и proxy_pass, балансировка, буферизация, кэш, rate limit, X-Accel-Redirect, логи, подводные камни |
