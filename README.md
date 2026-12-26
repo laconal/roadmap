@@ -6,6 +6,32 @@
 
 **[Карта направлений](roadmaps/README.md)** — маршруты по сетям, Linux, DevOps, базам данных, безопасности, архитектуре и backend: что читать, в каком порядке и что сделать руками, на фундаментальном и продвинутом уровне. Таблицы ниже — каталог самих материалов.
 
+## Backend
+
+| Файл | О чём |
+| --- | --- |
+| [backend/python.md](backend/python.md) | Python Core, ООП, MRO, дескрипторы, метаклассы, декораторы, typing, asyncio, GIL, память, runtime, зависимости |
+| [backend/fastapi.md](backend/fastapi.md) | DI, middleware, ASGI, request lifecycle, Pydantic v2, auth, async-обработчики, OpenAPI, слои приложения |
+| [backend/django.md](backend/django.md) | Django ORM, DRF, Channels, фоновые задачи, транзакции, оптимизация QuerySet |
+| [backend/nodejs.md](backend/nodejs.md) | Устройство Node.js: V8, libuv, фазы event loop, микрозадачи, потоки, streams, модули, сравнение с asyncio |
+| [backend/api.md](backend/api.md) | REST, HTTP, пагинация, версионирование, rate limiting, вебхуки, idempotency, OAuth2/OIDC, gRPC, GraphQL |
+| [backend/testing.md](backend/testing.md) | Unit/Integration/E2E, моки и fake'и, pytest, Testcontainers, property-based, contract, нагрузочные тесты |
+| [backend/algorithms.md](backend/algorithms.md) | Big-O, структуры данных Python, паттерны задач (хэши, два указателя, окно, бинпоиск, графы, DP), LRU, rate limiter, как решать на интервью |
+| [backend/practice.md](backend/practice.md) | Практические задачи, сквозной пример "система подписок", уровень компонента и уровень системы |
+
+### Порядок изучения
+
+Подробнее — в [маршруте по backend](roadmaps/roadmap-backend.md), остальные направления — в [карте](roadmaps/README.md).
+
+1. **Фундамент**: python → database → networking → fastapi. Без уверенного Python, SQL, понимания сети и asyncio всё остальное строится на песке.
+2. **Проектирование**: api → architecture → security.
+3. **Системный уровень**: distributed-systems → testing → devops → cloud.
+4. **Командная работа**: git → soft-skills.
+5. **Проверка себя**: practice. Пройти пример "система подписок" и попробовать спроектировать похожую систему самостоятельно (например, бронирование с оплатой и отменами), отвечая на те же вопросы на каждом шаге.
+6. **Подготовка к собеседованию**: system-design — после architecture и distributed-systems; algorithms — **параллельно со всем остальным**, по 1–2 задачи в день: этот навык тренируется регулярностью, а не чтением.
+
+Django и Node.js — по необходимости: если они встречаются на проекте или для сравнения подходов.
+
 ## Linux
 
 | Файл | О чём |
@@ -66,23 +92,12 @@
 | [architecture/system-architecture.md](architecture/system-architecture.md) | Атрибуты качества и компромиссы, C4/arc42/ADR, стили и границы систем, context mapping, Team Topologies, интеграция данных, надёжность, теория очередей (закон Литтла), эволюционная архитектура, build vs buy |
 | [architecture/seaweedfs.md](architecture/seaweedfs.md) | Разбор реального распределённого хранилища: volume, master, filer, S3, репликация и erasure coding, подводные камни |
 
-## Backend: основные разделы
+## Командная работа
 
-| Файл                                             | О чём                                                                                                                                                                                                                             |
-| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [python.md](python.md)                           | Python Core, ООП, MRO, дескрипторы, метаклассы, декораторы, typing, asyncio, GIL, память, runtime, зависимости                                                                                                                    |
-| [fastapi.md](fastapi.md)                         | DI, middleware, ASGI, request lifecycle, Pydantic v2, auth, async-обработчики, OpenAPI, слои приложения                                                                                                                           |
-| [api.md](api.md)                                 | REST, HTTP, пагинация, версионирование, rate limiting, вебхуки, idempotency, OAuth2/OIDC, gRPC, GraphQL                                                                                                                           |
-| [testing.md](testing.md)                         | Unit/Integration/E2E, моки и fake'и, pytest, Testcontainers, property-based, contract, нагрузочные тесты                                                                                                                          |
-| [soft-skills.md](soft-skills.md)                 | Декомпозиция, оценка, решения, техдолг, root cause, design docs/ADR, инциденты, legacy                                                                                                                                            |
-| [process.md](process.md)                         | Agile и Lean, Scrum (роли, события, артефакты, Definition of Done), Kanban и WIP-лимиты, XP, оценка задач (story points, planning poker, прогнозирование), user stories и разбиение задач, метрики, масштабирование, антипаттерны |
-| [practice.md](practice.md)                       | Практические задачи, сквозной пример "система подписок", уровень компонента и уровень системы                                                                                                                                           |
-
-## Смежные темы и подготовка к собеседованию
-
-| Файл                                                             | О чём                                                                                                                                                                                                                                                                    |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [algorithms.md](algorithms.md)                                   | Big-O, структуры данных Python, паттерны задач (хэши, два указателя, окно, бинпоиск, графы, DP), LRU, rate limiter, как решать на интервью                                                                                                                               |
+| Файл | О чём |
+| --- | --- |
+| [teamwork/process.md](teamwork/process.md) | Agile и Lean, Scrum (роли, события, артефакты, Definition of Done), Kanban и WIP-лимиты, XP, оценка задач (story points, planning poker, прогнозирование), user stories и разбиение задач, метрики, масштабирование, антипаттерны |
+| [teamwork/soft-skills.md](teamwork/soft-skills.md) | Декомпозиция, оценка, решения, техдолг, root cause, design docs/ADR, инциденты, legacy |
 
 ## Математика
 
@@ -101,28 +116,8 @@
 | [geometry-topology.md](math/geometry-topology.md)           | Евклид и закон квадрата-куба, конические сечения (антенны, шепчущие галереи, навигация), вычислительная геометрия (ориентация, формула шнурования, точка в многоугольнике, выпуклая оболочка), геометрия на сфере (дуги больших кругов, гаверсинусы, проекция Меркатора), геометрии Лобачевского и Римана, гауссова кривизна и пицца, теория относительности и поправки GPS; топология: эйлерова характеристика, пять правильных многогранников, лента Мёбиуса, бутылка Клейна, теоремы о причёсывании ежа, Брауэра, Борсука — Улама, гипотеза Пуанкаре, узлы, пространства конфигураций роботов, топологический анализ данных                                                                                                                                               |
 | [cryptography.md](math/cryptography.md)                     | Криптография: принцип Керкгоффса, стойкость в битах, история (Цезарь, Энигма, одноразовый блокнот), случайность и её провалы; хеш-функции и SHA-256 с нуля (константы из корней простых, раунды, удлинение сообщения), HMAC; хранение паролей: соль, PBKDF2, bcrypt (EksBlowfish), scrypt (ROMix), Argon2id (матрица памяти, BLAKE2b); AES и режимы, AEAD (GCM, ChaCha20-Poly1305), Диффи — Хеллман, RSA, ECDSA, Ed25519, сборка TLS, постквантовые ML-KEM/ML-DSA; продвинутые темы: AES с нуля, RSA-CRT и ослепление, восстановление ключа при повторе k в ECDSA, доказательства с нулевым разглашением (Шнорр, Фиат — Шамир, SNARK/STARK), PAKE (SRP, OPAQUE, WPA3), протокол Signal, гомоморфное шифрование и MPC, побочные каналы, passkeys и TOTP, OpenSSL и Heartbleed |
 
-## Дополнительные фреймворки
-
-| Файл                   | О чём                                                                                                     |
-| ---------------------- | --------------------------------------------------------------------------------------------------------- |
-| [django.md](django.md) | Django ORM, DRF, Channels, фоновые задачи, транзакции, оптимизация QuerySet                               |
-| [nodejs.md](nodejs.md) | Устройство Node.js: V8, libuv, фазы event loop, микрозадачи, потоки, streams, модули, сравнение с asyncio |
-
 ## Go
 
 | Файл | О чём |
 | --- | --- |
 | [golang/README.md](golang/README.md) | Туториал из 11 глав для тех, кто уже пишет на Python: синтаксис, интерфейсы, ошибки, конкурентность, устройство рантайма, инструменты, ловушки |
-
-## Порядок изучения backend-разделов
-
-Подробнее — в [маршруте по backend](roadmaps/roadmap-backend.md), остальные направления — в [карте](roadmaps/README.md).
-
-1. **Фундамент**: python → database → networking → fastapi. Без уверенного Python, SQL, понимания сети и asyncio всё остальное строится на песке.
-2. **Проектирование**: api → architecture → security.
-3. **Системный уровень**: distributed-systems → testing → devops → cloud.
-4. **Командная работа**: git → soft-skills.
-5. **Проверка себя**: practice. Пройти пример "система подписок" и попробовать спроектировать похожую систему самостоятельно (например, бронирование с оплатой и отменами), отвечая на те же вопросы на каждом шаге.
-6. **Подготовка к собеседованию**: system-design — после architecture и distributed-systems; algorithms — **параллельно со всем остальным**, по 1–2 задачи в день: этот навык тренируется регулярностью, а не чтением.
-
-Django и Node.js — по необходимости: если они встречаются на проекте или для сравнения подходов.
