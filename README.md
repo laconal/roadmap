@@ -89,8 +89,8 @@ Django и Node.js — по необходимости: если они встр�
 | [networking/client-server-communication.md](networking/client-server-communication.md) | Книга: как программы обмениваются данными — HTTP/1.1, 2 и 3, CORS, cURL от и до, форматы данных, REST, RPC (JSON-RPC, gRPC), SOAP, GraphQL, polling, SSE, WebSocket, WebRTC, push, брокеры и MQTT, выбор подхода |
 | [networking/reverse-proxy.md](networking/reverse-proxy.md) | Reverse proxy: что это и зачем, задачи любого прокси (буферизация, реальный IP, коды 502/504/499, цепочка таймаутов), сравнение и выбор |
 | [networking/nginx.md](networking/nginx.md) | Nginx: установка на Debian, структура папок, создание сайта, HTTPS через certbot, Nginx на хосте и в контейнере; вглубь — архитектура, location и proxy_pass, балансировка, буферизация, кэш, rate limit, X-Accel-Redirect, логи, подводные камни |
-| [networking/traefik.md](networking/traefik.md) | Traefik: автообнаружение в Docker/Kubernetes, entrypoints/routers/middlewares, авто-HTTPS, подводные камни (docker.sock, метки, ACME) |
-| [networking/caddy.md](networking/caddy.md) | Caddy: автоматический HTTPS, Caddyfile, on-demand TLS для доменов клиентов, admin API, подводные камни (хранение сертификатов, плагины) |
+| [networking/traefik.md](networking/traefik.md) | Traefik: маршруты из меток, рабочая установка с HTTPS для нескольких проектов, таблица ошибок в метках, middleware и forwardAuth, остановка экземпляров с замерами, файловый провайдер, безопасность, отличия от Nginx |
+| [networking/caddy.md](networking/caddy.md) | Caddy: установка, сайт с HTTPS из трёх строк, порядок директив в Caddyfile, хранение сертификатов, остановка экземпляров с замерами, статика, плагины, домены клиентов (on-demand TLS), API, рабочий пример |
 
 ## DevOps
 
@@ -122,6 +122,7 @@ Django и Node.js — по необходимости: если они встр�
 | Файл | О чём |
 | --- | --- |
 | [databases/database.md](databases/database.md) | PostgreSQL (SQL, индексы, EXPLAIN, транзакции, MVCC, блокировки, миграции), SQLAlchemy, Redis, NoSQL, репликация, пулы соединений |
+| [databases/postgres-ha.md](databases/postgres-ha.md) | Отказоустойчивый PostgreSQL: репликация и переключение руками, split brain, etcd, Patroni, HAProxy, keepalived, повторы в приложении; замеры простоя и потерь при десяти авариях |
 | [databases/db-internals.md](databases/db-internals.md) | База данных изнутри: своё хранилище по частям — журнал и тысячи сбоев, страницы, B-дерево, версии строк, LSM, исполнитель запросов; то же самое внутри настоящей PostgreSQL |
 | [databases/data-stores.md](databases/data-stores.md) | Хранилище под задачу: OLAP (ClickHouse), поиск (Elasticsearch), векторы (pgvector), time-series, wide-column (Cassandra), шардирование (Citus), polyglot persistence |
 | [databases/geodata.md](databases/geodata.md) | Геоданные: координаты и проекции, PostGIS с замерами, R-дерево, geohash и H3, движущиеся объекты, Дейкстра и A*, карты в браузере |
