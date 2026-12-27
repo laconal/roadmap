@@ -144,7 +144,7 @@ def get_download_url(key: str) -> str:
     return s3.generate_presigned_url("get_object", Params={"Bucket": "app-uploads", "Key": key}, ExpiresIn=600)
 ```
 
-`boto3` синхронный — в async-коде (см. [[fastapi]]) использовать `aioboto3`/`aiobotocore` или выносить вызовы в поток (`asyncio.to_thread`, см. [[python]]).
+`boto3` синхронный — в async-коде (см. [[fastapi]]) использовать `aioboto3`/`aiobotocore` или выносить вызовы в поток (`asyncio.to_thread`, см. [[py-08-asyncio]]).
 
 ### Блочные и файловые хранилища
 

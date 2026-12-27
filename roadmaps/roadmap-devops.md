@@ -80,7 +80,7 @@
 
 ### 11. Платформенный слой
 
-- **Читать:** [[platform]] (Vault, service mesh, eBPF), [[devops/devops-sre#8. Platform engineering|platform engineering]].
+- **Читать:** [[platform]] (Vault, service mesh, eBPF), [[service-mesh]] — Linkerd и Istio в опытах, [[devops/devops-sre#8. Platform engineering|platform engineering]].
 - **Сделать:** задания 1–3 из [[platform#Практические задания|практики]]: секрет в Vault, динамические креды к своей БД, mTLS между двумя сервисами через Linkerd/Istio.
 - **Результат:** понимаете, что платформенная команда добавляет поверх Kubernetes и когда это оправдано, а когда рано.
 

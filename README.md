@@ -10,20 +10,25 @@
 
 | Файл | О чём |
 | --- | --- |
-| [backend/python.md](backend/python.md) | Python Core, ООП, MRO, дескрипторы, метаклассы, декораторы, typing, asyncio, GIL, память, runtime, зависимости |
+| [backend/python.md](backend/python.md) | Указатель: материал о языке теперь в [python/](python/README.md) |
 | [backend/fastapi.md](backend/fastapi.md) | DI, middleware, ASGI, request lifecycle, Pydantic v2, auth, async-обработчики, OpenAPI, слои приложения |
 | [backend/django.md](backend/django.md) | Django ORM, DRF, Channels, фоновые задачи, транзакции, оптимизация QuerySet |
 | [backend/nodejs.md](backend/nodejs.md) | Устройство Node.js: V8, libuv, фазы event loop, микрозадачи, потоки, streams, модули, сравнение с asyncio |
-| [backend/api.md](backend/api.md) | REST, HTTP, пагинация, версионирование, rate limiting, вебхуки, idempotency, OAuth2/OIDC, gRPC, GraphQL |
+| [backend/api.md](backend/api.md) | Проектирование API: REST, схемы, единый формат ошибок, пагинация с замерами, совместимость и версии, идемпотентность, rate limiting, вебхуки, OAuth2/OIDC, gRPC, GraphQL |
+| [backend/http.md](backend/http.md) | HTTP на практике: cookie и SameSite, сессии и CSRF, кэш, ETag и лавина запросов, условная запись, сжатие и Range, пул и таймауты, работа за прокси, CORS, перенаправления |
 | [backend/performance.md](backend/performance.md) | Производительность и устойчивость: профилирование (cProfile, py-spy), кэширование (cache-aside, stampede), асинхронные ловушки, таймауты/повторы/предохранитель, нагрузочное тестирование |
 | [backend/testing.md](backend/testing.md) | Unit/Integration/E2E, моки и fake'и, pytest, Testcontainers, property-based, contract, нагрузочные тесты |
 | [backend/algorithms.md](backend/algorithms.md) | Big-O, структуры данных Python, паттерны задач (хэши, два указателя, окно, бинпоиск, графы, DP), LRU, rate limiter, как решать на интервью |
 | [backend/payments.md](backend/payments.md) | Платежи: участники, авторизация и списание, неизвестный исход, вебхуки и outbox, 3-D Secure, PCI DSS, двойная запись, сверка, подписки, чарджбэки |
 | [backend/browser.md](backend/browser.md) | Браузер: процессы и песочница, от HTML до пикселей, блокировка отрисовки, event loop, кэш, хранилища и cookie, CSP, Core Web Vitals |
+| [backend/frontend.md](backend/frontend.md) | TypeScript и React для backend-разработчика: свой мини-React, ключи и хуки, гонка ответов, типы из OpenAPI, из чего состоит проект, о чём попросит фронтендер |
 | [backend/compilers.md](backend/compilers.md) | Компиляторы и интерпретаторы: свой язык с нуля, AST и байт-код, адаптивный CPython, JIT, LLVM и компоновка, типы, память, WebAssembly |
 | [backend/llm.md](backend/llm.md) | Языковые модели: токены, внимание, обучение, вызов API, потоки, структурированный вывод, инструменты, RAG, инъекции, стоимость, проверка качества |
 | [backend/text-and-time.md](backend/text-and-time.md) | Текст и время: UTF-8 изнутри, графемы, нормализация, подделки имён, сортировка и повреждённые индексы; часы, пояса, переводы стрелок, что хранить, границы суток |
 | [backend/regex-search.md](backend/regex-search.md) | Регулярные выражения и поиск: свой движок на автомате, ReDoS, перевёрнутый индекс и BM25 с нуля, полнотекстовый поиск и триграммы в PostgreSQL |
+| [backend/files-documents.md](backend/files-documents.md) | Файлы и документы: приём загрузок и чем они опасны, картинки, Excel и CSV, PDF, штрихкоды и QR |
+| [backend/localization.md](backend/localization.md) | Локализация: множественное число и gettext, форматы чисел и дат, валюты, выбор языка, письмо справа налево, псевдоперевод |
+| [backend/experiments.md](backend/experiments.md) | Флаги функций и A/B-тесты: постепенная выкатка, расчёт размера выборки, значимость и ловушки, как не обмануть себя |
 | [backend/rust.md](backend/rust.md) | Rust для Python-разработчика: владение, заимствование, потоки, расширение через PyO3 с замерами, когда переписывать |
 | [backend/practice.md](backend/practice.md) | Практические задачи, сквозной пример "система подписок", уровень компонента и уровень системы |
 
@@ -52,8 +57,8 @@ Django и Node.js — по необходимости: если они встр�
 | [linux/sysadmin.md](linux/sysadmin.md) | Загрузка, systemd, процессы, память, CPU, диски (LVM, RAID, ФС), сеть и netfilter, hardening, SELinux, бэкапы, Ansible, методология диагностики (USE, 60 секунд) |
 | [linux/bytes-and-disks.md](linux/bytes-and-disks.md) | Биты и байты, куда "пропадают" гигабайты, устройство HDD и SSD, путь записи и чтения через ядро, что теряется при отключении питания |
 | [linux/linux-advanced.md](linux/linux-advanced.md) | Механизмы ядра: цена системного вызова, виртуальная память, epoll и io_uring, планировщик, контейнер руками, eBPF и bpftrace, PAM и LDAP, D-Bus и udev, IPC и PTY, LUKS |
-| [linux/cpu.md](linux/cpu.md) | Устройство процессора с замерами: конвейер, кэши и локальность, предсказание переходов, ложное разделение, SIMD, vCPU, x86 и ARM, закон Амдала |
 | [linux/os-from-scratch.md](linux/os-from-scratch.md) | Своя ОС с нуля: загрузочный сектор, защищённый режим, прерывания, вытесняющий планировщик, блокировки, отладка в QEMU |
+| [linux/ebpf-kernel.md](linux/ebpf-kernel.md) | Сборка и правка ядра Linux, свой модуль и разбор oops, программы eBPF на C: верификатор, libbpf и CO-RE, кто мучает диск, щит от потока пакетов на XDP |
 | [linux/x11-wayland.md](linux/x11-wayland.md) | Графика в Linux: DRM/KMS, X11 и Wayland, XWayland, порталы и PipeWire, замены инструментов, графика на сервере и в CI, диагностика |
 
 ## Android
@@ -72,10 +77,15 @@ Django и Node.js — по необходимости: если они встр�
 | [networking/networking.md](networking/networking.md) | OSI/TCP-IP, TCP/UDP, DNS, TLS, балансировка, "что происходит, когда вводишь URL", сетевая диагностика, типичные проблемы |
 | [networking/network-internals.md](networking/network-internals.md) | Книга: сеть изнутри — физический уровень (медь, оптика, радио), Ethernet и ARP, IP, ICMP и NAT, TCP и UDP изнутри, DHCP, NTP, SSH, FTP, SMTP, TLS и DNS изнутри, путь пакета через ядро, netfilter, iptables, nftables, ufw, Docker и межсетевой экран, разбор инцидента |
 | [networking/infrastructure.md](networking/infrastructure.md) | Сети за пределами одного хоста: VLAN, маршрутизация (OSPF, BGP), VPN (WireGuard, IPsec), overlay (VXLAN), anycast, IPv6 подробнее |
+| [networking/routing-lab.md](networking/routing-lab.md) | OSPF и BGP на стенде с FRR: обрыв и BFD, политика выбора пути, угон адресов, RPKI, утечка маршрутов, разбор аварий Facebook, Rogers, YouTube |
 | [networking/nfc.md](networking/nfc.md) | NFC: питание метки от поля, ISO 14443 и UID, NDEF, режимы телефона (SE и HCE), вызов — ответ, бесконтактная оплата, уроки MIFARE Classic и переход на AES, проверка меток на backend |
 | [networking/bluetooth.md](networking/bluetooth.md) | Bluetooth Classic и LE, объявления и GATT, сопряжение и приватность, почему портится звук, путь данных от датчика до backend |
 | [networking/wifi-cellular.md](networking/wifi-cellular.md) | Wi-Fi и мобильная связь: диапазоны и поколения, WPA2/WPA3, соты и сон радио, CGNAT, смена сети и QUIC, выводы для backend, диагностика |
+| [networking/email.md](networking/email.md) | Электронная почта: MIME, свой SMTP-сервер, очередь и возвраты, SPF, DKIM и DMARC своими руками, почему письма в спаме, отправка из приложения, IMAP, поиск пропавшего письма |
 | [networking/video-audio.md](networking/video-audio.md) | Видео и звук: что выбрасывает кодек, типы кадров, сравнение кодеков, HLS и адаптивный поток, прямой эфир, WebRTC, обработка загрузок |
+| [networking/video-file.md](networking/video-file.md) | Видеофайл изнутри: разбор MP4 своей программой, как работает перемотка, DTS и PTS, NAL, MKV, MPEG-TS и fMP4, обрыв записи, нарезка без перекодирования |
+| [networking/video-codecs.md](networking/video-codecs.md) | Кодирование и декодирование: свой маленький кодек, движение и потери, CRF, preset, битрейт и буфер, как работает декодер, выбор кодека |
+| [networking/video-streaming.md](networking/video-streaming.md) | Трансляция: приём, лестница качеств, четыре способа раздать одно видео многим, HLS через CDN с замерами, LL-HLS, ABR, SFU и simulcast, расчёт нагрузки, защита доступа |
 | [networking/client-server-communication.md](networking/client-server-communication.md) | Книга: как программы обмениваются данными — HTTP/1.1, 2 и 3, CORS, cURL от и до, форматы данных, REST, RPC (JSON-RPC, gRPC), SOAP, GraphQL, polling, SSE, WebSocket, WebRTC, push, брокеры и MQTT, выбор подхода |
 | [networking/reverse-proxy.md](networking/reverse-proxy.md) | Reverse proxy: что это и зачем, задачи любого прокси (буферизация, реальный IP, коды 502/504/499, цепочка таймаутов), сравнение и выбор |
 | [networking/nginx.md](networking/nginx.md) | Nginx вглубь: архитектура, location и proxy_pass, балансировка, буферизация, кэш, rate limit, X-Accel-Redirect, логи, подводные камни |
@@ -97,6 +107,7 @@ Django и Node.js — по необходимости: если они встр�
 | [devops/logging.md](devops/logging.md) | Структурированные логи, сбор через Alloy, Loki и LogQL, выбор хранилища, объём и стоимость |
 | [devops/tracing.md](devops/tracing.md) | Распределённая трассировка: спаны и контекст, OpenTelemetry, инструментирование FastAPI, Jaeger и Tempo, OTel Collector, сэмплирование, связка с метриками и логами |
 | [devops/platform.md](devops/platform.md) | Платформенный слой: управление секретами (Vault, динамические креды), service mesh (Istio/Linkerd, mTLS), eBPF (Cilium, наблюдаемость, безопасность) |
+| [devops/service-mesh.md](devops/service-mesh.md) | Сервис-меш в опытах: Linkerd и Istio ambient, цена посредника, mTLS и доступ, доли и повторы, отказ управляющей части, когда меш не нужен |
 | [devops/git.md](devops/git.md) | Ветвление, merge/rebase, code review, Conventional Commits, SemVer, bisect, reflog, pre-commit |
 | [devops/git-internals.md](devops/git-internals.md) | Git изнутри: свой мини-Git на Python, объекты, ссылки, индекс, слияние, упаковка, восстановление потерянного |
 | [devops/chaos-dr.md](devops/chaos-dr.md) | Отказы и восстановление: проверка гипотез, портящий прокси, восстановление PostgreSQL на момент времени, уровни резерва, сценарий учения |
@@ -111,6 +122,7 @@ Django и Node.js — по необходимости: если они встр�
 | Файл | О чём |
 | --- | --- |
 | [databases/database.md](databases/database.md) | PostgreSQL (SQL, индексы, EXPLAIN, транзакции, MVCC, блокировки, миграции), SQLAlchemy, Redis, NoSQL, репликация, пулы соединений |
+| [databases/db-internals.md](databases/db-internals.md) | База данных изнутри: своё хранилище по частям — журнал и тысячи сбоев, страницы, B-дерево, версии строк, LSM, исполнитель запросов; то же самое внутри настоящей PostgreSQL |
 | [databases/data-stores.md](databases/data-stores.md) | Хранилище под задачу: OLAP (ClickHouse), поиск (Elasticsearch), векторы (pgvector), time-series, wide-column (Cassandra), шардирование (Citus), polyglot persistence |
 | [databases/geodata.md](databases/geodata.md) | Геоданные: координаты и проекции, PostGIS с замерами, R-дерево, geohash и H3, движущиеся объекты, Дейкстра и A*, карты в браузере |
 | [databases/dba.md](databases/dba.md) | PostgreSQL изнутри: конфигурация, WAL, VACUUM и wraparound, блокировки, pg_stat_statements, мониторинг, репликация и Patroni, пулинг, безопасные миграции, бэкапы/PITR, обновления; MySQL и OLAP |
@@ -145,6 +157,13 @@ Django и Node.js — по необходимости: если они встр�
 
 | Файл | О чём |
 | --- | --- |
+| [hardware/CPU.md](hardware/CPU.md) | Процессор: сложение из вентилей, учебный процессор, конвейер, кэши и локальность, предсказание переходов, ложное разделение, SIMD, SMT и vCPU, частота и тепло, как читать характеристики |
+| [hardware/ram.md](hardware/ram.md) | Оперативная память: ячейка и регенерация с замером, строки и банки, DDR5 и CL в наносекундах, каналы, большие страницы, ECC и код Хэмминга, HBM, разгон, выбор |
+| [hardware/motherboard.md](hardware/motherboard.md) | Материнская плата: питание, чипсет, PCI Express и его узкие места, DMA и прерывания, M.2 и NVMe, от кнопки до загрузчика, UEFI, серверная плата и BMC, поиск неисправностей |
+| [hardware/GPU.md](hardware/GPU.md) | Видеокарта: графический конвейер своими руками, варпы и расхождение, видеопамять, когда окупается передача, почему на ней работает ИИ, контейнеры и MIG, что на самом деле значит загрузка 100% |
+| [hardware/screen-keyboard-sound.md](hardware/screen-keyboard-sound.md) | От нажатия клавиши до точки на экране: сетка клавиш, дребезг, evdev, кадровый буфер, EDID, цвет, из чего складывается задержка; звук: частота, биты, буфер |
+| [hardware/power.md](hardware/power.md) | Аккумуляторы и питание: что внутри, почему стареют, кривая зарядки, проценты, USB Power Delivery и кабели, питание сервера |
+| [hardware/gps-sensors.md](hardware/gps-sensors.md) | GPS и датчики телефона: сигнал слабее шума, вычисление места, отражения, акселерометр с гироскопом, шаги, что делать с координатами в приложении |
 | [hardware/microcontrollers.md](hardware/microcontrollers.md) | Микроконтроллеры: ESP32 и MicroPython, минимум электричества, дребезг и прерывания, I²C, MQTT и связь с backend, батарея, обновление по воздуху |
 
 ## Командная работа
@@ -170,6 +189,12 @@ Django и Node.js — по необходимости: если они встр�
 | [optimization-ml.md](math/optimization-ml.md)               | Оптимизация: ландшафт и выпуклость, градиентный спуск и обусловленность, моменты, Adam, SGD и расписания, метод Ньютона и BFGS, множители Лагранжа, линейное программирование и симплекс-метод, имитация отжига; машинное обучение: линейная и логистическая регрессия (вывод кросс-энтропии из правдоподобия), softmax, метрики (precision, recall, ROC-AUC), переобучение, смещение и разброс, регуляризация L1/L2, нейросети и затухающие градиенты, сеть для XOR с нуля, CNN, эмбеддинги, трансформеры и внимание, температура, k-средних и k-means++, утечки данных                                                                                                                                                                                                     |
 | [geometry-topology.md](math/geometry-topology.md)           | Евклид и закон квадрата-куба, конические сечения (антенны, шепчущие галереи, навигация), вычислительная геометрия (ориентация, формула шнурования, точка в многоугольнике, выпуклая оболочка), геометрия на сфере (дуги больших кругов, гаверсинусы, проекция Меркатора), геометрии Лобачевского и Римана, гауссова кривизна и пицца, теория относительности и поправки GPS; топология: эйлерова характеристика, пять правильных многогранников, лента Мёбиуса, бутылка Клейна, теоремы о причёсывании ежа, Брауэра, Борсука — Улама, гипотеза Пуанкаре, узлы, пространства конфигураций роботов, топологический анализ данных                                                                                                                                               |
 | [cryptography.md](math/cryptography.md)                     | Криптография: принцип Керкгоффса, стойкость в битах, история (Цезарь, Энигма, одноразовый блокнот), случайность и её провалы; хеш-функции и SHA-256 с нуля (константы из корней простых, раунды, удлинение сообщения), HMAC; хранение паролей: соль, PBKDF2, bcrypt (EksBlowfish), scrypt (ROMix), Argon2id (матрица памяти, BLAKE2b); AES и режимы, AEAD (GCM, ChaCha20-Poly1305), Диффи — Хеллман, RSA, ECDSA, Ed25519, сборка TLS, постквантовые ML-KEM/ML-DSA; продвинутые темы: AES с нуля, RSA-CRT и ослепление, восстановление ключа при повторе k в ECDSA, доказательства с нулевым разглашением (Шнорр, Фиат — Шамир, SNARK/STARK), PAKE (SRP, OPAQUE, WPA3), протокол Signal, гомоморфное шифрование и MPC, побочные каналы, passkeys и TOTP, OpenSSL и Heartbleed |
+
+## Python
+
+| Файл | О чём |
+| --- | --- |
+| [python/README.md](python/README.md) | Серия из 14 глав для тех, кто уже пишет на Python: язык, коллекции, функции, классы, итераторы, ошибки, типы, asyncio, потоки и GIL, внутренности CPython, пакеты, стандартная библиотека, инструменты, ловушки и версии 3.10–3.15 |
 
 ## Go
 

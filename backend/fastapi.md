@@ -50,7 +50,7 @@ Depends(get_db, use_cache=False)
 
 ### Sync (синхронные) vs async (асинхронные) зависимости
 
-Если зависимость объявлена как обычная `def` (синхронная функция — выполняется от начала до конца без возможности "уступить" управление другому коду посередине), FastAPI выполняет её в thread pool (пуле потоков ОС, через `anyio.to_thread.run_sync`), чтобы не блокировать event loop (цикл событий — центральный диспетчер асинхронного выполнения, подробнее см. [[python]]) — точно так же, как с handler'ами (обработчиками запросов). Если зависимость `async def` — выполняется напрямую в event loop. Смешивание в одном дереве допустимо: часть зависимостей может быть sync, часть — async.
+Если зависимость объявлена как обычная `def` (синхронная функция — выполняется от начала до конца без возможности "уступить" управление другому коду посередине), FastAPI выполняет её в thread pool (пуле потоков ОС, через `anyio.to_thread.run_sync`), чтобы не блокировать event loop (цикл событий — центральный диспетчер асинхронного выполнения, подробнее см. [[py-08-asyncio]]) — точно так же, как с handler'ами (обработчиками запросов). Если зависимость `async def` — выполняется напрямую в event loop. Смешивание в одном дереве допустимо: часть зависимостей может быть sync, часть — async.
 
 ### `Annotated` — современный способ объявления зависимостей
 
@@ -177,7 +177,7 @@ Middleware, добавленный **последним**, оказываетс�
 
 ### Почему несколько worker-процессов, а не потоков
 
-Каждый Uvicorn worker — **отдельный процесс** (не поток в рамках одного процесса), так как один процесс с одним event loop может обработать очень много конкурентных (одновременно находящихся "в работе", хотя и не параллельно в точном смысле) I/O-bound (ограниченных скоростью ввода-вывода, а не вычислений) запросов, но использует только одно ядро процессора для самого выполнения Python-кода (из-за GIL — см. [[python]]). Поэтому типичный production-запуск использует несколько процессов:
+Каждый Uvicorn worker — **отдельный процесс** (не поток в рамках одного процесса), так как один процесс с одним event loop может обработать очень много конкурентных (одновременно находящихся "в работе", хотя и не параллельно в точном смысле) I/O-bound (ограниченных скоростью ввода-вывода, а не вычислений) запросов, но использует только одно ядро процессора для самого выполнения Python-кода (из-за GIL — см. [[py-09-parallelism]]). Поэтому типичный production-запуск использует несколько процессов:
 
 ```bash
 gunicorn app.main:app -k uvicorn.workers.UvicornWorker -w 4  # 4 процесса под 4 ядра CPU
@@ -347,7 +347,7 @@ def create_order(order: OrderCreate, background_tasks: BackgroundTasks, db: Sess
 
 ### Композиция нескольких lifespan-блоков
 
-Для больших приложений с несколькими независимыми ресурсами удобно разделить `lifespan` на отдельные контекстные менеджеры (см. [[python]]) и объединить их:
+Для больших приложений с несколькими независимыми ресурсами удобно разделить `lifespan` на отдельные контекстные менеджеры (см. [[py-06-errors-resources]]) и объединить их:
 
 ```python
 from contextlib import asynccontextmanager, AsyncExitStack
@@ -366,7 +366,7 @@ async def redis_lifespan(app: FastAPI):
 
 @asynccontextmanager
 async def combined_lifespan(app: FastAPI):
-    async with AsyncExitStack() as stack:  # AsyncExitStack — асинхронная версия ExitStack (см. [[python]])
+    async with AsyncExitStack() as stack:  # AsyncExitStack — асинхронная версия ExitStack (см. [[py-06-errors-resources]])
         await stack.enter_async_context(db_lifespan(app))
         await stack.enter_async_context(redis_lifespan(app))
         yield
@@ -399,7 +399,7 @@ async def health(request: Request):
 
 ```python
 def create_access_token(user_id: int) -> str:
-    expire = datetime.now(timezone.utc) + timedelta(minutes=30)  # не utcnow() — устарел с Python 3.12, см. [[python]]
+    expire = datetime.now(timezone.utc) + timedelta(minutes=30)  # не utcnow() — устарел с Python 3.12, см. [[text-and-time]]
     return jwt.encode({"sub": str(user_id), "exp": expire, "type": "access"}, SECRET_KEY, algorithm="HS256")
 
 def create_refresh_token(user_id: int) -> str:
@@ -652,7 +652,7 @@ from fastapi.responses import StreamingResponse
 async def export_report():
     async def generate_csv():
         yield "id,total\n"
-        async for row in fetch_orders_stream():  # асинхронный генератор, см. [[python]]
+        async for row in fetch_orders_stream():  # асинхронный генератор, см. [[py-05-iterators]]
             yield f"{row.id},{row.total}\n"
     return StreamingResponse(generate_csv(), media_type="text/csv")
 ```
@@ -719,7 +719,7 @@ request_id_var: ContextVar[str] = ContextVar("request_id", default="-")
 @app.middleware("http")
 async def request_id_middleware(request: Request, call_next):
     request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
-    request_id_var.set(request_id)   # доступно в любом месте обработки этого запроса (см. [[python]] про contextvars)
+    request_id_var.set(request_id)   # доступно в любом месте обработки этого запроса (см. [[py-08-asyncio#8.9. Контекст запроса|contextvars]] про contextvars)
     response = await call_next(request)
     response.headers["X-Request-ID"] = request_id
     return response

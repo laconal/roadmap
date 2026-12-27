@@ -87,6 +87,8 @@ path "secret/data/orders/*" {
 - **Сложность и ресурсы**: лишний прокси у каждого пода — память, задержка, ещё один слой для отладки.
 - Поэтому mesh оправдан на **многих** сервисах, а для нескольких это overkill.
 
+Опыты с замерами, повторами и отказом управляющей части — в [[service-mesh]].
+
 Реализации: **Istio** (самый мощный и сложный; есть лёгкий ambient-режим без sidecar у каждого пода), **Linkerd** (проще, легче), **Cilium Service Mesh** (на eBPF, без sidecar — раздел 4). Для одного сервиса те же задачи решает обычный reverse proxy и код (см. [[networking/reverse-proxy|reverse-proxy]], [[backend/performance|performance]]).
 
 ---

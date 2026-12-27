@@ -755,7 +755,7 @@ Soft delete (пометка `deleted_at` вместо физического `DE
 
 ### Типы данных: деньги и время
 
-- Деньги — `NUMERIC(precision, scale)`, никогда `REAL`/`DOUBLE PRECISION` (см. [[python]] про float).
+- Деньги — `NUMERIC(precision, scale)`, никогда `REAL`/`DOUBLE PRECISION` (см. [[py-01-language#1.4. Числа|числа в Python]] про float).
 - Время — `TIMESTAMPTZ`, а не `TIMESTAMP` (без пояса): PostgreSQL хранит момент времени в UTC и корректно конвертирует при чтении.
 
 ### VACUUM, bloat и долгие транзакции

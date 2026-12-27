@@ -418,7 +418,7 @@ sudo apt-mark hold postgresql-17      # не обновлять автомати
 - **Сторонний репозиторий** (Docker, PostgreSQL) — это доверие: его пакеты ставятся с правами root. Ключ кладут в `/etc/apt/keyrings/` и привязывают к репозиторию параметром `signed-by`.
 - **`curl ... | sudo bash`** выполняет чужой код от root без проверки. Сначала скачать и прочитать.
 - **Обновление библиотеки** не действует на уже запущенные процессы, их нужно перезапустить.
-- **Python**: системный `python3` нужен самой ОС. `pip install` в него Debian запрещает (`externally-managed-environment`), поэтому для приложений используют venv или uv (см. [[python]]).
+- **Python**: системный `python3` нужен самой ОС. `pip install` в него Debian запрещает (`externally-managed-environment`), поэтому для приложений используют venv или uv (см. [[py-11-modules-packaging]]).
 
 ---
 

@@ -1,6 +1,6 @@
 # Производительность и устойчивость backend
 
-Когда сервис «тормозит» или падает под нагрузкой, обычно чинят не то и не там. Этот файл — о том, как найти настоящее узкое место измерением, как ускорять кэшированием без типичных ловушек и как сделать сервис устойчивым к сбоям внешних систем. Это практическая сторона к [[backend/python|python]] (asyncio, GIL), [[databases/database|database]] (запросы, индексы) и [[architecture/distributed-systems|distributed-systems]] (таймауты, повторы, Circuit Breaker). Примеры — на Python/FastAPI. Каждый термин поясняется в скобках при первом использовании.
+Когда сервис «тормозит» или падает под нагрузкой, обычно чинят не то и не там. Этот файл — о том, как найти настоящее узкое место измерением, как ускорять кэшированием без типичных ловушек и как сделать сервис устойчивым к сбоям внешних систем. Это практическая сторона к [[py-08-asyncio|asyncio]] (asyncio, GIL), [[databases/database|database]] (запросы, индексы) и [[architecture/distributed-systems|distributed-systems]] (таймауты, повторы, Circuit Breaker). Примеры — на Python/FastAPI. Каждый термин поясняется в скобках при первом использовании.
 
 ---
 
@@ -107,7 +107,7 @@ async def get_cached(key: str, loader):
 
 ### Другие уровни кэша
 
-- **HTTP-кэш** — заголовки `Cache-Control`, `ETag`: браузер и CDN не дёргают сервер повторно (см. [[networking/client-server-communication|client-server-communication]], [[devops/devops#HTTP caching (HTTP-кэширование)|devops]]).
+- **HTTP-кэш** — заголовки `Cache-Control`, `ETag`: браузер и CDN не дёргают сервер повторно (см. [[backend/http#4. Кэширование|http]], [[devops/devops#HTTP caching (HTTP-кэширование)|devops]]).
 - **Кэш в памяти процесса** (`functools.lru_cache`) — для неизменных справочников; но в нескольких воркерах у каждого свой, и инвалидировать трудно.
 - **Материализованные представления** в PostgreSQL — кэш на стороне базы для тяжёлых агрегатов.
 
@@ -117,7 +117,7 @@ async def get_cached(key: str, loader):
 
 ## 5. Асинхронность: не заблокировать event loop
 
-В асинхронном сервисе (FastAPI на Uvicorn, см. [[backend/fastapi|fastapi]], [[backend/python#Asyncio — углублённо|asyncio]]) один поток обслуживает тысячи соединений, **пока никто его не блокирует**. Один синхронный тяжёлый вызов в `async`-обработчике останавливает **весь** сервис для всех.
+В асинхронном сервисе (FastAPI на Uvicorn, см. [[backend/fastapi|fastapi]], [[py-08-asyncio|asyncio]]) один поток обслуживает тысячи соединений, **пока никто его не блокирует**. Один синхронный тяжёлый вызов в `async`-обработчике останавливает **весь** сервис для всех.
 
 ```python
 @app.get("/report")
@@ -132,7 +132,7 @@ async def report():
 ```
 
 - **Блокирующее в async** — главная ловушка: `requests` вместо `httpx`, `time.sleep` вместо `asyncio.sleep`, синхронный драйвер БД, тяжёлые вычисления, `open().read()` большого файла. Найти блокировку в проде помогает `py-spy dump`.
-- **CPU-bound** работа не ускоряется asyncio (мешает GIL, см. [[backend/python#GIL (Global Interpreter Lock — глобальная блокировка интерпретатора), multiprocessing, threading — углублённо|GIL]]): её выносят в пул потоков (если отпускает GIL) или процессов, либо в фоновую задачу (см. [[architecture/distributed-systems|distributed-systems]], Celery).
+- **CPU-bound** работа не ускоряется asyncio (мешает GIL, см. [[py-09-parallelism|GIL]]): её выносят в пул потоков (если отпускает GIL) или процессов, либо в фоновую задачу (см. [[architecture/distributed-systems|distributed-systems]], Celery).
 - **Переиспользовать клиенты и пулы.** `httpx.AsyncClient` и пул к БД создают один раз на приложение (в lifespan), а не на запрос, — иначе лишние TCP+TLS рукопожатия и исчерпание портов (см. [[networking/networking|networking]]).
 
 ---
@@ -193,7 +193,7 @@ k6 run --vus 50 --duration 30s script.js
 
 ## Что читать дальше
 
-- Язык и рантайм — [[backend/python|python]] (asyncio, GIL, память), фреймворк — [[backend/fastapi|fastapi]].
+- Язык и рантайм — [[py-08-asyncio]], [[py-09-parallelism]], [[py-10-internals]], фреймворк — [[backend/fastapi|fastapi]].
 - База как источник большинства узких мест — [[databases/database|database]], [[databases/dba|dba]].
 - Теория устойчивости и очередей — [[architecture/distributed-systems|distributed-systems]].
 - Наблюдаемость под всем этим — [[devops/monitoring|monitoring]], диагностика сервера — [[linux/sysadmin#12. Методология диагностики производительности|sysadmin]].
