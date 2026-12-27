@@ -147,6 +147,7 @@ Django и Node.js — по необходимости: если они встр�
 | [architecture/kafka.md](architecture/kafka.md) | Kafka со стендом из трёх брокеров: журнал, разделы и ключи, отказы, группы, транзакции, хранение, окна и водяные знаки, эксплуатация |
 | [architecture/consensus.md](architecture/consensus.md) | Консенсус и репликация: логические часы, кворум, Raft на Python с проверкой сбоями, ограждающие номера, CRDT |
 | [architecture/personal-data.md](architecture/personal-data.md) | Персональные данные: что ими считается, минимизация, обезличивание, удаление по запросу, сроки, журналы доступа |
+| [architecture/realtime.md](architecture/realtime.md) | Системы реального времени: SSE и WebSocket с замерами, обрывы и догон, медленные клиенты, чат на двух серверах, эфир на толпу, биржа (стакан, журнал, котировки), охота за миллисекундами |
 | [architecture/system-design.md](architecture/system-design.md) | План ответа на system design интервью, оценка масштаба, масштабирование и шардирование, разборы: сокращатель ссылок, rate limiter, лента, чат |
 | [architecture/system-architecture.md](architecture/system-architecture.md) | Атрибуты качества и компромиссы, C4/arc42/ADR, стили и границы систем, context mapping, Team Topologies, интеграция данных, надёжность, теория очередей (закон Литтла), эволюционная архитектура, build vs buy |
 | [architecture/blockchain.md](architecture/blockchain.md) | Блокчейн: криптографические кирпичи, цепочка и неизменяемость, консенсус (PoW/PoS), смарт-контракты, когда он уместен, а когда лишний |

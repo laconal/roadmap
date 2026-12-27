@@ -74,7 +74,7 @@
 
 ### 10. Стили взаимодействия и потоковые протоколы
 
-- **Читать:** [[client-server-communication]], главы 4–11: REST, RPC, GraphQL, SSE, WebSocket, WebRTC, очереди.
+- **Читать:** [[client-server-communication]], главы 4–11: REST, RPC, GraphQL, SSE, WebSocket, WebRTC, очереди. Затем [[realtime]] — как из этих протоколов строят чаты и торговые системы.
 - **Сделать:** одну и ту же функцию (уведомления) реализовать через long polling, SSE и WebSocket, пропустить через Nginx и сравнить.
 - **Результат:** выбираете протокол по требованиям, а не по моде.
 
