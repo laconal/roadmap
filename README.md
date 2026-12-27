@@ -88,7 +88,7 @@ Django и Node.js — по необходимости: если они встр�
 | [networking/video-streaming.md](networking/video-streaming.md) | Трансляция: приём, лестница качеств, четыре способа раздать одно видео многим, HLS через CDN с замерами, LL-HLS, ABR, SFU и simulcast, расчёт нагрузки, защита доступа |
 | [networking/client-server-communication.md](networking/client-server-communication.md) | Книга: как программы обмениваются данными — HTTP/1.1, 2 и 3, CORS, cURL от и до, форматы данных, REST, RPC (JSON-RPC, gRPC), SOAP, GraphQL, polling, SSE, WebSocket, WebRTC, push, брокеры и MQTT, выбор подхода |
 | [networking/reverse-proxy.md](networking/reverse-proxy.md) | Reverse proxy: что это и зачем, задачи любого прокси (буферизация, реальный IP, коды 502/504/499, цепочка таймаутов), сравнение и выбор |
-| [networking/nginx.md](networking/nginx.md) | Nginx вглубь: архитектура, location и proxy_pass, балансировка, буферизация, кэш, rate limit, X-Accel-Redirect, логи, подводные камни |
+| [networking/nginx.md](networking/nginx.md) | Nginx: установка на Debian, структура папок, создание сайта, HTTPS через certbot, Nginx на хосте и в контейнере; вглубь — архитектура, location и proxy_pass, балансировка, буферизация, кэш, rate limit, X-Accel-Redirect, логи, подводные камни |
 | [networking/traefik.md](networking/traefik.md) | Traefik: автообнаружение в Docker/Kubernetes, entrypoints/routers/middlewares, авто-HTTPS, подводные камни (docker.sock, метки, ACME) |
 | [networking/caddy.md](networking/caddy.md) | Caddy: автоматический HTTPS, Caddyfile, on-demand TLS для доменов клиентов, admin API, подводные камни (хранение сертификатов, плагины) |
 
